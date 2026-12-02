@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies) - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**  Узнать больше о заказах FBS можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d)
+С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies) - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**  Узнать больше о заказах FBS можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d)
 
 API version: order
 */
@@ -79,7 +79,7 @@ type OrderNew struct {
 	// Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену
 	IsZeroOrder *bool `json:"isZeroOrder,omitempty"`
 	// Можно ли отгрузить заказ на ПВЗ:   - `false` — нет   - `true` — да
-	IsPickupPointDispatchAllowed *bool         `json:"isPickupPointDispatchAllowed,omitempty"`
+	IsPickupPointShipmentAllowed *bool         `json:"isPickupPointShipmentAllowed,omitempty"`
 	Options                      *OrderOptions `json:"options,omitempty"`
 }
 
@@ -1107,36 +1107,36 @@ func (o *OrderNew) SetIsZeroOrder(v bool) {
 	o.IsZeroOrder = &v
 }
 
-// GetIsPickupPointDispatchAllowed returns the IsPickupPointDispatchAllowed field value if set, zero value otherwise.
-func (o *OrderNew) GetIsPickupPointDispatchAllowed() bool {
-	if o == nil || IsNil(o.IsPickupPointDispatchAllowed) {
+// GetIsPickupPointShipmentAllowed returns the IsPickupPointShipmentAllowed field value if set, zero value otherwise.
+func (o *OrderNew) GetIsPickupPointShipmentAllowed() bool {
+	if o == nil || IsNil(o.IsPickupPointShipmentAllowed) {
 		var ret bool
 		return ret
 	}
-	return *o.IsPickupPointDispatchAllowed
+	return *o.IsPickupPointShipmentAllowed
 }
 
-// GetIsPickupPointDispatchAllowedOk returns a tuple with the IsPickupPointDispatchAllowed field value if set, nil otherwise
+// GetIsPickupPointShipmentAllowedOk returns a tuple with the IsPickupPointShipmentAllowed field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OrderNew) GetIsPickupPointDispatchAllowedOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsPickupPointDispatchAllowed) {
+func (o *OrderNew) GetIsPickupPointShipmentAllowedOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsPickupPointShipmentAllowed) {
 		return nil, false
 	}
-	return o.IsPickupPointDispatchAllowed, true
+	return o.IsPickupPointShipmentAllowed, true
 }
 
-// HasIsPickupPointDispatchAllowed returns a boolean if a field has been set.
-func (o *OrderNew) HasIsPickupPointDispatchAllowed() bool {
-	if o != nil && !IsNil(o.IsPickupPointDispatchAllowed) {
+// HasIsPickupPointShipmentAllowed returns a boolean if a field has been set.
+func (o *OrderNew) HasIsPickupPointShipmentAllowed() bool {
+	if o != nil && !IsNil(o.IsPickupPointShipmentAllowed) {
 		return true
 	}
 
 	return false
 }
 
-// SetIsPickupPointDispatchAllowed gets a reference to the given bool and assigns it to the IsPickupPointDispatchAllowed field.
-func (o *OrderNew) SetIsPickupPointDispatchAllowed(v bool) {
-	o.IsPickupPointDispatchAllowed = &v
+// SetIsPickupPointShipmentAllowed gets a reference to the given bool and assigns it to the IsPickupPointShipmentAllowed field.
+func (o *OrderNew) SetIsPickupPointShipmentAllowed(v bool) {
+	o.IsPickupPointShipmentAllowed = &v
 }
 
 // GetOptions returns the Options field value if set, zero value otherwise.
@@ -1271,8 +1271,8 @@ func (o OrderNew) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsZeroOrder) {
 		toSerialize["isZeroOrder"] = o.IsZeroOrder
 	}
-	if !IsNil(o.IsPickupPointDispatchAllowed) {
-		toSerialize["isPickupPointDispatchAllowed"] = o.IsPickupPointDispatchAllowed
+	if !IsNil(o.IsPickupPointShipmentAllowed) {
+		toSerialize["isPickupPointShipmentAllowed"] = o.IsPickupPointShipmentAllowed
 	}
 	if !IsNil(o.Options) {
 		toSerialize["options"] = o.Options

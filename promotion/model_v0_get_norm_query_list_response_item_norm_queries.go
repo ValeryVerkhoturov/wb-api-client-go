@@ -1,7 +1,7 @@
 /*
 Маркетинг и продвижение
 
-Узнать больше о маркетинге и продвижении можно в [справочном центре](https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e)  Методы маркетинга и продвижения позволяют: 1. Получать информацию о кампаниях [продвижения](https://dev.wildberries.ru/openapi/promotion#tag/campaigns) и [медиакампаниях](https://dev.wildberries.ru/openapi/promotion#tag/media) 2. [Создавать](https://dev.wildberries.ru/openapi/promotion#tag/creatingCampaigns) и [управлять](https://dev.wildberries.ru/openapi/promotion#tag/campaignManagement) кампаниями 3. Управлять [финансами](https://dev.wildberries.ru/openapi/promotion#tag/finances) кампаний 4. Выгружать [статистику](https://dev.wildberries.ru/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний 5. Работать с [календарём акций](https://dev.wildberries.ru/openapi/promotion#tag/promoCalendar) Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний меняются раз в минуту. Ставки кампаний меняются раз в 30 секунд.
+Узнать больше о маркетинге и продвижении можно в [справочном центре](https://seller.wildberries.ru/instructions/category/59d92bd3-6ea0-40f2-b762-ca8835d7d42e?goBackOption=prevRoute&categoryId=479385c6-de01-4b4d-ad4e-ed941e65582e)  С помощью методов этого раздела вы можете: - получать информацию о кампаниях [продвижения](https://dev.wildberries.ru/openapi/promotion#tag/campaigns) и [медиакампаниях](https://dev.wildberries.ru/openapi/promotion#tag/media) - [создавать](https://dev.wildberries.ru/openapi/promotion#tag/creatingCampaigns) кампании - [управлять](https://dev.wildberries.ru/openapi/promotion#tag/campaignManagement) кампаниями и [финансами](https://dev.wildberries.ru/openapi/promotion#tag/finances) кампаний - настраивать [поисковые кластеры](https://dev.wildberries.ru/openapi/promotion#tag/searchClusters) кампаний - выгружать [статистику](https://dev.wildberries.ru/openapi/promotion#tag/statistics) кампаний продвижения и медиакампаний - работать с [календарём акций](https://dev.wildberries.ru/openapi/promotion#tag/promoCalendar) Данные синхронизируются с базой раз в 3 минуты. Статусы кампаний обновляются раз в минуту, ставки кампаний — раз в 30 секунд.
 
 API version: promotion
 */
@@ -77,9 +77,9 @@ func (o *V0GetNormQueryListResponseItemNormQueries) SetActive(v []string) {
 	o.Active = v
 }
 
-// GetExcluded returns the Excluded field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetExcluded returns the Excluded field value if set, zero value otherwise.
 func (o *V0GetNormQueryListResponseItemNormQueries) GetExcluded() []string {
-	if o == nil {
+	if o == nil || IsNil(o.Excluded) {
 		var ret []string
 		return ret
 	}
@@ -88,7 +88,6 @@ func (o *V0GetNormQueryListResponseItemNormQueries) GetExcluded() []string {
 
 // GetExcludedOk returns a tuple with the Excluded field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *V0GetNormQueryListResponseItemNormQueries) GetExcludedOk() ([]string, bool) {
 	if o == nil || IsNil(o.Excluded) {
 		return nil, false
@@ -110,9 +109,9 @@ func (o *V0GetNormQueryListResponseItemNormQueries) SetExcluded(v []string) {
 	o.Excluded = v
 }
 
-// GetArchived returns the Archived field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetArchived returns the Archived field value if set, zero value otherwise.
 func (o *V0GetNormQueryListResponseItemNormQueries) GetArchived() []string {
-	if o == nil {
+	if o == nil || IsNil(o.Archived) {
 		var ret []string
 		return ret
 	}
@@ -121,7 +120,6 @@ func (o *V0GetNormQueryListResponseItemNormQueries) GetArchived() []string {
 
 // GetArchivedOk returns a tuple with the Archived field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *V0GetNormQueryListResponseItemNormQueries) GetArchivedOk() ([]string, bool) {
 	if o == nil || IsNil(o.Archived) {
 		return nil, false
@@ -156,10 +154,10 @@ func (o V0GetNormQueryListResponseItemNormQueries) ToMap() (map[string]interface
 	if o.Active != nil {
 		toSerialize["active"] = o.Active
 	}
-	if o.Excluded != nil {
+	if !IsNil(o.Excluded) {
 		toSerialize["excluded"] = o.Excluded
 	}
-	if o.Archived != nil {
+	if !IsNil(o.Archived) {
 		toSerialize["archived"] = o.Archived
 	}
 	return toSerialize, nil

@@ -1,7 +1,7 @@
 /*
 Заказы FBS
 
-С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies) - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**  Узнать больше о заказах FBS можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d)
+С помощью методов раздела Заказы FBS (Fulfillment by Seller) вы можете: - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders) и их статусах, отменять сборочные задания, получать стикеры - добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) сборочных заданий - управлять [поставками](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies) - создавать, редактировать и удалять [пропуска](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) на склады WB Протестировать методы FBS вы можете в [песочнице](https://dev.wildberries.ru/sandbox). Также в песочнице доступны [специальные методы](https://dev.wildberries.ru/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) для эмуляции действий пользователя.  Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/zakazy-fbs) по работе с **заказами FBS**  Узнать больше о заказах FBS можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/category/b3e60238-fd4c-49ce-8668-ff688725a12d)
 
 API version: order
 */
@@ -29,10 +29,6 @@ type CrossborderTurkeyClientInfo struct {
 	MiddleName *string `json:"middleName,omitempty"`
 	// Номер заказа
 	OrderID *int64 `json:"orderID,omitempty"`
-	// Телефон для связи с клиентом
-	Phone *string `json:"phone,omitempty"`
-	// Не используется
-	PhoneCode *string `json:"phoneCode,omitempty"`
 }
 
 // NewCrossborderTurkeyClientInfo instantiates a new CrossborderTurkeyClientInfo object
@@ -212,70 +208,6 @@ func (o *CrossborderTurkeyClientInfo) SetOrderID(v int64) {
 	o.OrderID = &v
 }
 
-// GetPhone returns the Phone field value if set, zero value otherwise.
-func (o *CrossborderTurkeyClientInfo) GetPhone() string {
-	if o == nil || IsNil(o.Phone) {
-		var ret string
-		return ret
-	}
-	return *o.Phone
-}
-
-// GetPhoneOk returns a tuple with the Phone field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CrossborderTurkeyClientInfo) GetPhoneOk() (*string, bool) {
-	if o == nil || IsNil(o.Phone) {
-		return nil, false
-	}
-	return o.Phone, true
-}
-
-// HasPhone returns a boolean if a field has been set.
-func (o *CrossborderTurkeyClientInfo) HasPhone() bool {
-	if o != nil && !IsNil(o.Phone) {
-		return true
-	}
-
-	return false
-}
-
-// SetPhone gets a reference to the given string and assigns it to the Phone field.
-func (o *CrossborderTurkeyClientInfo) SetPhone(v string) {
-	o.Phone = &v
-}
-
-// GetPhoneCode returns the PhoneCode field value if set, zero value otherwise.
-func (o *CrossborderTurkeyClientInfo) GetPhoneCode() string {
-	if o == nil || IsNil(o.PhoneCode) {
-		var ret string
-		return ret
-	}
-	return *o.PhoneCode
-}
-
-// GetPhoneCodeOk returns a tuple with the PhoneCode field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CrossborderTurkeyClientInfo) GetPhoneCodeOk() (*string, bool) {
-	if o == nil || IsNil(o.PhoneCode) {
-		return nil, false
-	}
-	return o.PhoneCode, true
-}
-
-// HasPhoneCode returns a boolean if a field has been set.
-func (o *CrossborderTurkeyClientInfo) HasPhoneCode() bool {
-	if o != nil && !IsNil(o.PhoneCode) {
-		return true
-	}
-
-	return false
-}
-
-// SetPhoneCode gets a reference to the given string and assigns it to the PhoneCode field.
-func (o *CrossborderTurkeyClientInfo) SetPhoneCode(v string) {
-	o.PhoneCode = &v
-}
-
 func (o CrossborderTurkeyClientInfo) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -300,12 +232,6 @@ func (o CrossborderTurkeyClientInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OrderID) {
 		toSerialize["orderID"] = o.OrderID
-	}
-	if !IsNil(o.Phone) {
-		toSerialize["phone"] = o.Phone
-	}
-	if !IsNil(o.PhoneCode) {
-		toSerialize["phoneCode"] = o.PhoneCode
 	}
 	return toSerialize, nil
 }
