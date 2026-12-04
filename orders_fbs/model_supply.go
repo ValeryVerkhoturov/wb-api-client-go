@@ -47,9 +47,9 @@ type Supply struct {
 	ShippingDt NullableString `json:"shippingDt,omitempty"`
 	// ID пункта отгрузки. Можно получить в методе получения [пунктов отгрузки поставок](./orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
 	ShippingPointId NullableInt64 `json:"shippingPointId,omitempty"`
-	// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию
+	// Способ доставки до пункта отгрузки:   - `selfShipping` — доставка силами продавца   - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле `waybillUuid`
 	ShippingType NullableString `json:"shippingType,omitempty"`
-	// ID ЭТрН — электронной транспортной накладной
+	// ID ЭТрН — электронной транспортной накладной. Обязателен при `\"shippingType\":\"transportCompany\"`
 	WaybillUuid NullableString `json:"waybillUuid,omitempty"`
 	// Доступен ли СПОТ для этой поставки:   - `true` — да   - `false` — нет
 	SpotAvailable *bool `json:"spotAvailable,omitempty"`

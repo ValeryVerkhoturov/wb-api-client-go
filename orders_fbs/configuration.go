@@ -287,6 +287,12 @@ func NewConfiguration() *Configuration {
 					Description: "**Prod** ",
 				},
 			},
+			"OrdersFbsAPIService.PatchV3FbsSuppliesWaybill": {
+				{
+					URL:         "https://marketplace-api.wildberries.ru",
+					Description: "No description provided",
+				},
+			},
 			"OrdersFbsAPIService.PatchV3OrdersOrderIdCancel": {
 				{
 					URL:         "https://marketplace-api.wildberries.ru",
@@ -321,6 +327,12 @@ func NewConfiguration() *Configuration {
 				{
 					URL:         "https://marketplace-api.wildberries.ru",
 					Description: "**Prod** ",
+				},
+			},
+			"OrdersFbsAPIService.PostV3FbsSuppliesWaybillStatus": {
+				{
+					URL:         "https://marketplace-api.wildberries.ru",
+					Description: "No description provided",
 				},
 			},
 			"OrdersFbsAPIService.PostV3OrdersClient": {
