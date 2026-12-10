@@ -432,8 +432,8 @@ type OrdersFbsAPI interface {
 	GetV3SuppliesSupplyId(ctx context.Context, supplyId string) ApiGetV3SuppliesSupplyIdRequest
 
 	// GetV3SuppliesSupplyIdExecute executes the request
-	//  @return Supply
-	GetV3SuppliesSupplyIdExecute(r ApiGetV3SuppliesSupplyIdRequest) (*Supply, *http.Response, error)
+	//  @return GetV3SuppliesSupplyIdResponse200
+	GetV3SuppliesSupplyIdExecute(r ApiGetV3SuppliesSupplyIdRequest) (*GetV3SuppliesSupplyIdResponse200, *http.Response, error)
 
 	/*
 			GetV3SuppliesSupplyIdBarcode Получить QR-код поставки
@@ -3924,7 +3924,7 @@ type ApiGetV3SuppliesSupplyIdRequest struct {
 	supplyId   string
 }
 
-func (r ApiGetV3SuppliesSupplyIdRequest) Execute() (*Supply, *http.Response, error) {
+func (r ApiGetV3SuppliesSupplyIdRequest) Execute() (*GetV3SuppliesSupplyIdResponse200, *http.Response, error) {
 	return r.ApiService.GetV3SuppliesSupplyIdExecute(r)
 }
 
@@ -3959,13 +3959,13 @@ func (a *OrdersFbsAPIService) GetV3SuppliesSupplyId(ctx context.Context, supplyI
 
 // Execute executes the request
 //
-//	@return Supply
-func (a *OrdersFbsAPIService) GetV3SuppliesSupplyIdExecute(r ApiGetV3SuppliesSupplyIdRequest) (*Supply, *http.Response, error) {
+//	@return GetV3SuppliesSupplyIdResponse200
+func (a *OrdersFbsAPIService) GetV3SuppliesSupplyIdExecute(r ApiGetV3SuppliesSupplyIdRequest) (*GetV3SuppliesSupplyIdResponse200, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Supply
+		localVarReturnValue *GetV3SuppliesSupplyIdResponse200
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrdersFbsAPIService.GetV3SuppliesSupplyId")

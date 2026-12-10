@@ -21,6 +21,8 @@ var _ MappedNullable = &SupplyTrbx{}
 type SupplyTrbx struct {
 	// ID грузоместа
 	Id *string `json:"id,omitempty"`
+	// ID сборочных заданий грузоместа
+	Orders []int64 `json:"orders,omitempty"`
 }
 
 // NewSupplyTrbx instantiates a new SupplyTrbx object
@@ -72,6 +74,38 @@ func (o *SupplyTrbx) SetId(v string) {
 	o.Id = &v
 }
 
+// GetOrders returns the Orders field value if set, zero value otherwise.
+func (o *SupplyTrbx) GetOrders() []int64 {
+	if o == nil || IsNil(o.Orders) {
+		var ret []int64
+		return ret
+	}
+	return o.Orders
+}
+
+// GetOrdersOk returns a tuple with the Orders field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SupplyTrbx) GetOrdersOk() ([]int64, bool) {
+	if o == nil || IsNil(o.Orders) {
+		return nil, false
+	}
+	return o.Orders, true
+}
+
+// HasOrders returns a boolean if a field has been set.
+func (o *SupplyTrbx) HasOrders() bool {
+	if o != nil && !IsNil(o.Orders) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrders gets a reference to the given []int64 and assigns it to the Orders field.
+func (o *SupplyTrbx) SetOrders(v []int64) {
+	o.Orders = v
+}
+
 func (o SupplyTrbx) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -84,6 +118,9 @@ func (o SupplyTrbx) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.Orders) {
+		toSerialize["orders"] = o.Orders
 	}
 	return toSerialize, nil
 }

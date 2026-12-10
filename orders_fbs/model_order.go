@@ -67,8 +67,10 @@ type Order struct {
 	// Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену
 	IsZeroOrder *bool `json:"isZeroOrder,omitempty"`
 	// Трек-номер для трансграничной поставки
-	TrackNumber *string       `json:"trackNumber,omitempty"`
-	Options     *OrderOptions `json:"options,omitempty"`
+	TrackNumber *string `json:"trackNumber,omitempty"`
+	// Не используется
+	IsPickupPointShipmentAllowed *bool         `json:"isPickupPointShipmentAllowed,omitempty"`
+	Options                      *OrderOptions `json:"options,omitempty"`
 }
 
 // NewOrder instantiates a new Order object
@@ -911,6 +913,38 @@ func (o *Order) SetTrackNumber(v string) {
 	o.TrackNumber = &v
 }
 
+// GetIsPickupPointShipmentAllowed returns the IsPickupPointShipmentAllowed field value if set, zero value otherwise.
+func (o *Order) GetIsPickupPointShipmentAllowed() bool {
+	if o == nil || IsNil(o.IsPickupPointShipmentAllowed) {
+		var ret bool
+		return ret
+	}
+	return *o.IsPickupPointShipmentAllowed
+}
+
+// GetIsPickupPointShipmentAllowedOk returns a tuple with the IsPickupPointShipmentAllowed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Order) GetIsPickupPointShipmentAllowedOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsPickupPointShipmentAllowed) {
+		return nil, false
+	}
+	return o.IsPickupPointShipmentAllowed, true
+}
+
+// HasIsPickupPointShipmentAllowed returns a boolean if a field has been set.
+func (o *Order) HasIsPickupPointShipmentAllowed() bool {
+	if o != nil && !IsNil(o.IsPickupPointShipmentAllowed) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsPickupPointShipmentAllowed gets a reference to the given bool and assigns it to the IsPickupPointShipmentAllowed field.
+func (o *Order) SetIsPickupPointShipmentAllowed(v bool) {
+	o.IsPickupPointShipmentAllowed = &v
+}
+
 // GetOptions returns the Options field value if set, zero value otherwise.
 func (o *Order) GetOptions() OrderOptions {
 	if o == nil || IsNil(o.Options) {
@@ -1027,6 +1061,9 @@ func (o Order) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TrackNumber) {
 		toSerialize["trackNumber"] = o.TrackNumber
+	}
+	if !IsNil(o.IsPickupPointShipmentAllowed) {
+		toSerialize["isPickupPointShipmentAllowed"] = o.IsPickupPointShipmentAllowed
 	}
 	if !IsNil(o.Options) {
 		toSerialize["options"] = o.Options

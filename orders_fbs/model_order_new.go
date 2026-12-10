@@ -60,6 +60,8 @@ type OrderNew struct {
 	NmId *int64 `json:"nmId,omitempty"`
 	// ID размера товара в системе WB
 	ChrtId *int64 `json:"chrtId,omitempty"`
+	// ID для группировки заказов одного покупателя в одну посылку. Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
+	UserId NullableInt64 `json:"userId,omitempty"`
 	// Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях
 	Price *int64 `json:"price,omitempty"`
 	// Сумма к оплате покупателем в валюте продажи с учетом всех скидок, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
@@ -819,6 +821,49 @@ func (o *OrderNew) SetChrtId(v int64) {
 	o.ChrtId = &v
 }
 
+// GetUserId returns the UserId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OrderNew) GetUserId() int64 {
+	if o == nil || IsNil(o.UserId.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.UserId.Get()
+}
+
+// GetUserIdOk returns a tuple with the UserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OrderNew) GetUserIdOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.UserId.Get(), o.UserId.IsSet()
+}
+
+// HasUserId returns a boolean if a field has been set.
+func (o *OrderNew) HasUserId() bool {
+	if o != nil && o.UserId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUserId gets a reference to the given NullableInt64 and assigns it to the UserId field.
+func (o *OrderNew) SetUserId(v int64) {
+	o.UserId.Set(&v)
+}
+
+// SetUserIdNil sets the value for UserId to be an explicit nil
+func (o *OrderNew) SetUserIdNil() {
+	o.UserId.Set(nil)
+}
+
+// UnsetUserId ensures that no value is present for UserId, not even an explicit nil
+func (o *OrderNew) UnsetUserId() {
+	o.UserId.Unset()
+}
+
 // GetPrice returns the Price field value if set, zero value otherwise.
 func (o *OrderNew) GetPrice() int64 {
 	if o == nil || IsNil(o.Price) {
@@ -1243,6 +1288,9 @@ func (o OrderNew) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ChrtId) {
 		toSerialize["chrtId"] = o.ChrtId
+	}
+	if o.UserId.IsSet() {
+		toSerialize["userId"] = o.UserId.Get()
 	}
 	if !IsNil(o.Price) {
 		toSerialize["price"] = o.Price
