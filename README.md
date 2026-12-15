@@ -5,7 +5,7 @@ Auto-generated Go client for the [Wildberries Seller API](https://dev.wildberrie
 ## Install
 
 ```bash
-go get github.com/ValeryVerkhoturov/wb-api-client-go/v7@latest
+go get github.com/ValeryVerkhoturov/wb-api-client-go/v8@latest
 ```
 
 ## Authentication
@@ -13,7 +13,7 @@ go get github.com/ValeryVerkhoturov/wb-api-client-go/v7@latest
 Every module accepts the same WB bearer JWT. The token is stored in a redacting wrapper — an internal `SecretString` type — so it does not leak under logs / `fmt.Printf` unless you explicitly ask for the raw value with `.ExposeSecret()`.
 
 ```go
-import wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v7/items"
+import wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v8/items"
 
 cfg := wbitems.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -22,7 +22,7 @@ client := wbitems.NewAPIClient(cfg)
 
 ## Modules
 
-Each row below is a sub-module you can import independently. Import path is `github.com/ValeryVerkhoturov/wb-api-client-go/v7/<slug>`.
+Each row below is a sub-module you can import independently. Import path is `github.com/ValeryVerkhoturov/wb-api-client-go/v8/<slug>`.
 
 | Slug | Category | APIs |
 |---|---|---|
@@ -62,7 +62,7 @@ Each row below is a sub-module you can import independently. Import path is `git
 **APIs:** `GeneralAPI`
 
 ```go
-import wbgeneral "github.com/ValeryVerkhoturov/wb-api-client-go/v7/general"
+import wbgeneral "github.com/ValeryVerkhoturov/wb-api-client-go/v8/general"
 
 cfg := wbgeneral.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -88,7 +88,7 @@ client := wbgeneral.NewAPIClient(cfg)
 **APIs:** `ItemsAPI`
 
 ```go
-import wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v7/items"
+import wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v8/items"
 
 cfg := wbitems.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -113,7 +113,7 @@ client := wbitems.NewAPIClient(cfg)
 **APIs:** `OrdersFbsAPI`
 
 ```go
-import wborders_fbs "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_fbs"
+import wborders_fbs "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_fbs"
 
 cfg := wborders_fbs.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -124,7 +124,7 @@ client := wborders_fbs.NewAPIClient(cfg)
 
 С помощью методов Заказы DBW (Деливери WB) вы можете:
 - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания
-- получать, добавлять, редактировать и удалять [метаданные](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий
+- получать, добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий
 
 Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw) по работе с **заказами DBW**
 
@@ -133,7 +133,7 @@ client := wborders_fbs.NewAPIClient(cfg)
 **APIs:** `OrdersDbwAPI`
 
 ```go
-import wborders_dbw "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_dbw"
+import wborders_dbw "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_dbw"
 
 cfg := wborders_dbw.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -154,7 +154,7 @@ client := wborders_dbw.NewAPIClient(cfg)
 **APIs:** `DbsAPI`
 
 ```go
-import wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v7/dbs"
+import wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v8/dbs"
 
 cfg := wbdbs.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -173,7 +173,7 @@ client := wbdbs.NewAPIClient(cfg)
 **APIs:** `InStorePickupAPI`
 
 ```go
-import wbin_store_pickup "github.com/ValeryVerkhoturov/wb-api-client-go/v7/in_store_pickup"
+import wbin_store_pickup "github.com/ValeryVerkhoturov/wb-api-client-go/v8/in_store_pickup"
 
 cfg := wbin_store_pickup.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -194,7 +194,7 @@ client := wbin_store_pickup.NewAPIClient(cfg)
 **APIs:** `OrdersFbwAPI`
 
 ```go
-import wborders_fbw "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_fbw"
+import wborders_fbw "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_fbw"
 
 cfg := wborders_fbw.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -219,7 +219,7 @@ client := wborders_fbw.NewAPIClient(cfg)
 **APIs:** `PromotionAPI`
 
 ```go
-import wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v7/promotion"
+import wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
 
 cfg := wbpromotion.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -244,7 +244,7 @@ client := wbpromotion.NewAPIClient(cfg)
 **APIs:** `CommunicationsAPI`
 
 ```go
-import wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v7/communications"
+import wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v8/communications"
 
 cfg := wbcommunications.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -266,7 +266,7 @@ client := wbcommunications.NewAPIClient(cfg)
 **APIs:** `RatesAPI`
 
 ```go
-import wbrates "github.com/ValeryVerkhoturov/wb-api-client-go/v7/rates"
+import wbrates "github.com/ValeryVerkhoturov/wb-api-client-go/v8/rates"
 
 cfg := wbrates.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -290,7 +290,7 @@ client := wbrates.NewAPIClient(cfg)
 **APIs:** `AnalyticsAPI`
 
 ```go
-import wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v7/analytics"
+import wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
 
 cfg := wbanalytics.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -317,7 +317,7 @@ client := wbanalytics.NewAPIClient(cfg)
 **APIs:** `ReportsAPI`
 
 ```go
-import wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v7/reports"
+import wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v8/reports"
 
 cfg := wbreports.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
@@ -338,7 +338,7 @@ client := wbreports.NewAPIClient(cfg)
 **APIs:** `FinancesAPI`
 
 ```go
-import wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v7/finances"
+import wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v8/finances"
 
 cfg := wbfinances.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")

@@ -933,6 +933,84 @@ type PromotionAPI interface {
 	PostV1CalendarPromotionsUploadExecute(r ApiPostV1CalendarPromotionsUploadRequest) (*PostV1CalendarPromotionsUpload200Response, *http.Response, error)
 
 	/*
+			PostV1MediaCampaignsStats Статистика медиакампаний
+
+			Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
+		**Персональному** токену,
+		**Сервисному** токену,
+		**Базовому** токену **с секретом**
+
+		Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+
+		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
+		| Период | Лимит | Интервал | Всплеск |
+		| --- | --- | --- | --- |
+		| 1 мин | 10 запросов | 6 сек | 10 запросов |
+
+		Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+
+			@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+			@return ApiPostV1MediaCampaignsStatsRequest
+	*/
+	PostV1MediaCampaignsStats(ctx context.Context) ApiPostV1MediaCampaignsStatsRequest
+
+	// PostV1MediaCampaignsStatsExecute executes the request
+	//  @return PostV1MediaCampaignsStatsResponse200
+	PostV1MediaCampaignsStatsExecute(r ApiPostV1MediaCampaignsStatsRequest) (*PostV1MediaCampaignsStatsResponse200, *http.Response, error)
+
+	/*
+			PostV1MediaCreativesStats Статистика креативов медиакампаний
+
+			Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
+		**Персональному** токену,
+		**Сервисному** токену,
+		**Базовому** токену **с секретом**
+
+		Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+
+		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
+		| Период | Лимит | Интервал | Всплеск |
+		| --- | --- | --- | --- |
+		| 1 мин | 10 запросов | 6 сек | 10 запросов |
+
+		Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+
+			@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+			@return ApiPostV1MediaCreativesStatsRequest
+	*/
+	PostV1MediaCreativesStats(ctx context.Context) ApiPostV1MediaCreativesStatsRequest
+
+	// PostV1MediaCreativesStatsExecute executes the request
+	//  @return PostV1MediaCreativesStatsResponse200
+	PostV1MediaCreativesStatsExecute(r ApiPostV1MediaCreativesStatsRequest) (*PostV1MediaCreativesStatsResponse200, *http.Response, error)
+
+	/*
+			PostV1MediaGroupsStats Статистика групп объявлений
+
+			Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
+		**Персональному** токену,
+		**Сервисному** токену,
+		**Базовому** токену **с секретом**
+
+		Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+
+		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
+		| Период | Лимит | Интервал | Всплеск |
+		| --- | --- | --- | --- |
+		| 1 мин | 10 запросов | 6 сек | 10 запросов |
+
+		Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+
+			@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+			@return ApiPostV1MediaGroupsStatsRequest
+	*/
+	PostV1MediaGroupsStats(ctx context.Context) ApiPostV1MediaGroupsStatsRequest
+
+	// PostV1MediaGroupsStatsExecute executes the request
+	//  @return PostV1MediaGroupsStatsResponse200
+	PostV1MediaGroupsStatsExecute(r ApiPostV1MediaGroupsStatsRequest) (*PostV1MediaGroupsStatsResponse200, *http.Response, error)
+
+	/*
 			PostV1NormqueryBids Установить ставки для поисковых кластеров в валюте профиля продавца
 
 			Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
@@ -987,7 +1065,7 @@ type PromotionAPI interface {
 	/*
 			PostV1Stats Статистика медиакампаний
 
-			Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.
+			Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).
 
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 		| Тип | Период | Лимит | Интервал | Всплеск |
@@ -1001,11 +1079,14 @@ type PromotionAPI interface {
 
 			@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 			@return ApiPostV1StatsRequest
+
+			Deprecated
 	*/
 	PostV1Stats(ctx context.Context) ApiPostV1StatsRequest
 
 	// PostV1StatsExecute executes the request
 	//  @return []PostV1StatsResponse200Inner
+	// Deprecated
 	PostV1StatsExecute(r ApiPostV1StatsRequest) ([]PostV1StatsResponse200Inner, *http.Response, error)
 
 	/*
@@ -7332,6 +7413,615 @@ func (a *PromotionAPIService) PostV1CalendarPromotionsUploadExecute(r ApiPostV1C
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiPostV1MediaCampaignsStatsRequest struct {
+	ctx                   context.Context
+	ApiService            PromotionAPI
+	mediaStatsBaseRequest *MediaStatsBaseRequest
+	next                  *string
+	limit                 *int32
+}
+
+func (r ApiPostV1MediaCampaignsStatsRequest) MediaStatsBaseRequest(mediaStatsBaseRequest MediaStatsBaseRequest) ApiPostV1MediaCampaignsStatsRequest {
+	r.mediaStatsBaseRequest = &mediaStatsBaseRequest
+	return r
+}
+
+// Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+func (r ApiPostV1MediaCampaignsStatsRequest) Next(next string) ApiPostV1MediaCampaignsStatsRequest {
+	r.next = &next
+	return r
+}
+
+// Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+func (r ApiPostV1MediaCampaignsStatsRequest) Limit(limit int32) ApiPostV1MediaCampaignsStatsRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiPostV1MediaCampaignsStatsRequest) Execute() (*PostV1MediaCampaignsStatsResponse200, *http.Response, error) {
+	return r.ApiService.PostV1MediaCampaignsStatsExecute(r)
+}
+
+/*
+PostV1MediaCampaignsStats Статистика медиакампаний
+
+Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
+**Персональному** токену,
+**Сервисному** токену,
+**Базовому** токену **с секретом**
+
+Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+
+[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
+| Период | Лимит | Интервал | Всплеск |
+| --- | --- | --- | --- |
+| 1 мин | 10 запросов | 6 сек | 10 запросов |
+
+Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-campaigns-stats
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiPostV1MediaCampaignsStatsRequest
+*/
+func (a *PromotionAPIService) PostV1MediaCampaignsStats(ctx context.Context) ApiPostV1MediaCampaignsStatsRequest {
+	return ApiPostV1MediaCampaignsStatsRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return PostV1MediaCampaignsStatsResponse200
+func (a *PromotionAPIService) PostV1MediaCampaignsStatsExecute(r ApiPostV1MediaCampaignsStatsRequest) (*PostV1MediaCampaignsStatsResponse200, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PostV1MediaCampaignsStatsResponse200
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PromotionAPIService.PostV1MediaCampaignsStats")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/advert/v1/media/campaigns/stats"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.mediaStatsBaseRequest == nil {
+		return localVarReturnValue, nil, reportError("mediaStatsBaseRequest is required and must be specified")
+	}
+
+	if r.next != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "next", r.next, "form", "")
+	} else {
+		var defaultValue string = ""
+		r.next = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		r.limit = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/problem+json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.mediaStatsBaseRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v StatsError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v GetV1PromotionCount401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v PostV1MediaCampaignsStats403Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v StatsError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v GetV1PromotionCount401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPostV1MediaCreativesStatsRequest struct {
+	ctx                              context.Context
+	ApiService                       PromotionAPI
+	postV1MediaCreativesStatsRequest *PostV1MediaCreativesStatsRequest
+	next                             *string
+	limit                            *int32
+}
+
+func (r ApiPostV1MediaCreativesStatsRequest) PostV1MediaCreativesStatsRequest(postV1MediaCreativesStatsRequest PostV1MediaCreativesStatsRequest) ApiPostV1MediaCreativesStatsRequest {
+	r.postV1MediaCreativesStatsRequest = &postV1MediaCreativesStatsRequest
+	return r
+}
+
+// Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+func (r ApiPostV1MediaCreativesStatsRequest) Next(next string) ApiPostV1MediaCreativesStatsRequest {
+	r.next = &next
+	return r
+}
+
+// Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+func (r ApiPostV1MediaCreativesStatsRequest) Limit(limit int32) ApiPostV1MediaCreativesStatsRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiPostV1MediaCreativesStatsRequest) Execute() (*PostV1MediaCreativesStatsResponse200, *http.Response, error) {
+	return r.ApiService.PostV1MediaCreativesStatsExecute(r)
+}
+
+/*
+PostV1MediaCreativesStats Статистика креативов медиакампаний
+
+Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
+**Персональному** токену,
+**Сервисному** токену,
+**Базовому** токену **с секретом**
+
+Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+
+[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
+| Период | Лимит | Интервал | Всплеск |
+| --- | --- | --- | --- |
+| 1 мин | 10 запросов | 6 сек | 10 запросов |
+
+Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-creatives-stats
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiPostV1MediaCreativesStatsRequest
+*/
+func (a *PromotionAPIService) PostV1MediaCreativesStats(ctx context.Context) ApiPostV1MediaCreativesStatsRequest {
+	return ApiPostV1MediaCreativesStatsRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return PostV1MediaCreativesStatsResponse200
+func (a *PromotionAPIService) PostV1MediaCreativesStatsExecute(r ApiPostV1MediaCreativesStatsRequest) (*PostV1MediaCreativesStatsResponse200, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PostV1MediaCreativesStatsResponse200
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PromotionAPIService.PostV1MediaCreativesStats")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/advert/v1/media/creatives/stats"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.postV1MediaCreativesStatsRequest == nil {
+		return localVarReturnValue, nil, reportError("postV1MediaCreativesStatsRequest is required and must be specified")
+	}
+
+	if r.next != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "next", r.next, "form", "")
+	} else {
+		var defaultValue string = ""
+		r.next = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		r.limit = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/problem+json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.postV1MediaCreativesStatsRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v StatsError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v GetV1PromotionCount401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v PostV1MediaCampaignsStats403Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v StatsError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v GetV1PromotionCount401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPostV1MediaGroupsStatsRequest struct {
+	ctx                           context.Context
+	ApiService                    PromotionAPI
+	postV1MediaGroupsStatsRequest *PostV1MediaGroupsStatsRequest
+	next                          *string
+	limit                         *int32
+}
+
+func (r ApiPostV1MediaGroupsStatsRequest) PostV1MediaGroupsStatsRequest(postV1MediaGroupsStatsRequest PostV1MediaGroupsStatsRequest) ApiPostV1MediaGroupsStatsRequest {
+	r.postV1MediaGroupsStatsRequest = &postV1MediaGroupsStatsRequest
+	return r
+}
+
+// Параметр пагинации. Устанавливает значение, с которого нужно получить следующий пакет данных. Чтобы получить полный список данных, не указывайте параметр или передайте &#x60;\&quot;\&quot;&#x60; в первом запросе. В следующих запросах передавайте значения из поля &#x60;next&#x60; в ответе и остальные параметры запроса без изменений. При этом в каждом запросе вы можете менять значение параметра &#x60;limit&#x60;
+func (r ApiPostV1MediaGroupsStatsRequest) Next(next string) ApiPostV1MediaGroupsStatsRequest {
+	r.next = &next
+	return r
+}
+
+// Параметр пагинации. Устанавливает количество пакетов данных в ответе. Можно передавать новое значение в каждом запросе
+func (r ApiPostV1MediaGroupsStatsRequest) Limit(limit int32) ApiPostV1MediaGroupsStatsRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiPostV1MediaGroupsStatsRequest) Execute() (*PostV1MediaGroupsStatsResponse200, *http.Response, error) {
+	return r.ApiService.PostV1MediaGroupsStatsExecute(r)
+}
+
+/*
+PostV1MediaGroupsStats Статистика групп объявлений
+
+Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
+**Персональному** токену,
+**Сервисному** токену,
+**Базовому** токену **с секретом**
+
+Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+
+[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
+| Период | Лимит | Интервал | Всплеск |
+| --- | --- | --- | --- |
+| 1 мин | 10 запросов | 6 сек | 10 запросов |
+
+Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/promotion/post-advert-v1-media-groups-stats
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiPostV1MediaGroupsStatsRequest
+*/
+func (a *PromotionAPIService) PostV1MediaGroupsStats(ctx context.Context) ApiPostV1MediaGroupsStatsRequest {
+	return ApiPostV1MediaGroupsStatsRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return PostV1MediaGroupsStatsResponse200
+func (a *PromotionAPIService) PostV1MediaGroupsStatsExecute(r ApiPostV1MediaGroupsStatsRequest) (*PostV1MediaGroupsStatsResponse200, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PostV1MediaGroupsStatsResponse200
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "PromotionAPIService.PostV1MediaGroupsStats")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/advert/v1/media/groups/stats"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.postV1MediaGroupsStatsRequest == nil {
+		return localVarReturnValue, nil, reportError("postV1MediaGroupsStatsRequest is required and must be specified")
+	}
+
+	if r.next != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "next", r.next, "form", "")
+	} else {
+		var defaultValue string = ""
+		r.next = &defaultValue
+	}
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		r.limit = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/problem+json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.postV1MediaGroupsStatsRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v StatsError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v GetV1PromotionCount401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v PostV1MediaCampaignsStats403Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v StatsError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v GetV1PromotionCount401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiPostV1NormqueryBidsRequest struct {
 	ctx                       context.Context
 	ApiService                PromotionAPI
@@ -7682,7 +8372,7 @@ func (r ApiPostV1StatsRequest) Execute() ([]PostV1StatsResponse200Inner, *http.R
 /*
 PostV1Stats Статистика медиакампаний
 
-Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf/statistics). Статистику можно группировать по датам и/или интервалам.
+Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 | Тип | Период | Лимит | Интервал | Всплеск |
@@ -7696,6 +8386,8 @@ Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/ap
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiPostV1StatsRequest
+
+Deprecated
 */
 func (a *PromotionAPIService) PostV1Stats(ctx context.Context) ApiPostV1StatsRequest {
 	return ApiPostV1StatsRequest{
@@ -7707,6 +8399,8 @@ func (a *PromotionAPIService) PostV1Stats(ctx context.Context) ApiPostV1StatsReq
 // Execute executes the request
 //
 //	@return []PostV1StatsResponse200Inner
+//
+// Deprecated
 func (a *PromotionAPIService) PostV1StatsExecute(r ApiPostV1StatsRequest) ([]PostV1StatsResponse200Inner, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
