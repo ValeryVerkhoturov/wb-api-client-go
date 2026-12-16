@@ -29,11 +29,11 @@ type InventoryWbResponseItemsInner struct {
 	WarehouseName *string `json:"warehouseName,omitempty"`
 	// [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
 	RegionName *string `json:"regionName,omitempty"`
-	// Количество товара на складе, доступное клиентам для добавления в корзину
+	// Количество товара на складе, доступное покупателям для добавления в корзину
 	Quantity *int64 `json:"quantity,omitempty"`
-	// В пути к клиенту
+	// В пути к покупателю
 	InWayToClient *int64 `json:"inWayToClient,omitempty"`
-	// В пути от клиента
+	// В пути от покупателя
 	InWayFromClient *int64 `json:"inWayFromClient,omitempty"`
 }
 

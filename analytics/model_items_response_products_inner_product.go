@@ -35,7 +35,7 @@ type ItemsResponseProductsInnerProduct struct {
 	Tags []Tag `json:"tags,omitempty"`
 	// Оценка карточки
 	ProductRating *float32 `json:"productRating,omitempty"`
-	// Оценка пользователей
+	// Оценка покупателей
 	FeedbackRating *float32    `json:"feedbackRating,omitempty"`
 	Stocks         *ItemStocks `json:"stocks,omitempty"`
 }

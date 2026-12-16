@@ -19,7 +19,7 @@ var _ MappedNullable = &GetV1PromotionCountResponse200AdvertsInner{}
 
 // GetV1PromotionCountResponse200AdvertsInner struct for GetV1PromotionCountResponse200AdvertsInner
 type GetV1PromotionCountResponse200AdvertsInner struct {
-	// Тип кампании:   - `8` — кампания с единой ставкой (**устаревший тип**)   - `9` — кампания с единой или ручной ставкой. Тип ставки вы можете получить с помощью метода [Информация о кампаниях](./promotion#tag/campaigns/operation/getV3Adverts), поле `bid_type`
+	// Тип кампании:   - `8` — кампания с единой ставкой (**устаревший тип**)   - `9` — кампания с единой или ручной ставкой
 	Type *int64 `json:"type,omitempty"`
 	// Статус кампании
 	Status *int64 `json:"status,omitempty"`

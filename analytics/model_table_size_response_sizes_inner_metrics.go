@@ -39,9 +39,9 @@ type TableSizeResponseSizesInnerMetrics struct {
 	StockSum         *int64                              `json:"stockSum,omitempty"`
 	SaleRate         *TableCommonMetricsSaleRate         `json:"saleRate,omitempty"`
 	AvgStockTurnover *TableCommonMetricsAvgStockTurnover `json:"avgStockTurnover,omitempty"`
-	// В пути к клиенту, шт.
+	// В пути к покупателю, шт.
 	ToClientCount *int64 `json:"toClientCount,omitempty"`
-	// В пути от клиента, шт.
+	// В пути от покупателя, шт.
 	FromClientCount   *int64                               `json:"fromClientCount,omitempty"`
 	OfficeMissingTime *TableCommonMetricsOfficeMissingTime `json:"officeMissingTime,omitempty"`
 	// Упущенные заказы, шт. Особые случаи:   1. Значение меньше `0` и не равно `-2` — значение не рассчитано   2. Значение `-2` — нулевое значение

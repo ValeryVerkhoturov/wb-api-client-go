@@ -24,9 +24,9 @@ type TableDispatchOfficeMetrics struct {
 	// Остатки на текущий день, сумма
 	StockSum *int64                      `json:"stockSum,omitempty"`
 	SaleRate *TableCommonMetricsSaleRate `json:"saleRate,omitempty"`
-	// В пути к клиенту, шт.
+	// В пути к покупателю, шт.
 	ToClientCount *int64 `json:"toClientCount,omitempty"`
-	// В пути от клиента, шт.
+	// В пути от покупателя, шт.
 	FromClientCount *int64 `json:"fromClientCount,omitempty"`
 }
 

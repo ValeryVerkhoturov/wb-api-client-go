@@ -16,7 +16,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/ValeryVerkhoturov/wb-api-client-go/v8/internal/secrecy"
+	"github.com/ValeryVerkhoturov/wb-api-client-go/v9/internal/secrecy"
 )
 
 // contextKeys are used to identify the type of value in the context.
@@ -100,6 +100,12 @@ func NewConfiguration() *Configuration {
 		},
 		OperationServers: map[string]ServerConfigurations{
 			"PromotionAPIService.DeleteV0NormqueryBids": {
+				{
+					URL:         "https://advert-api.wildberries.ru",
+					Description: "No description provided",
+				},
+			},
+			"PromotionAPIService.GetV0Autobid": {
 				{
 					URL:         "https://advert-api.wildberries.ru",
 					Description: "No description provided",
@@ -370,6 +376,12 @@ func NewConfiguration() *Configuration {
 				},
 			},
 			"PromotionAPIService.PutV0AuctionPlacements": {
+				{
+					URL:         "https://advert-api.wildberries.ru",
+					Description: "No description provided",
+				},
+			},
+			"PromotionAPIService.PutV0Autobid": {
 				{
 					URL:         "https://advert-api.wildberries.ru",
 					Description: "No description provided",

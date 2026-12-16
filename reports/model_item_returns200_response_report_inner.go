@@ -27,12 +27,12 @@ type ItemReturns200ResponseReportInner struct {
 	CompletedDt NullableString `json:"completedDt,omitempty"`
 	// Адрес ПВЗ для выдачи возврата продавцу
 	DstOfficeAddress *string `json:"dstOfficeAddress,omitempty"`
-	// Код маркировки [Честного знака](https://честныйзнак.рф/)
-	Kiz NullableString `json:"kiz,omitempty"`
 	// ID ПВЗ для выдачи возврата продавцу
 	DstOfficeId *int64 `json:"dstOfficeId,omitempty"`
 	// Дата и время истечения срока хранения возврата
 	ExpiredDt NullableString `json:"expiredDt,omitempty"`
+	// Код маркировки [Честного знака](https://честныйзнак.рф/)
+	Kiz NullableString `json:"kiz,omitempty"`
 	// Артикул WB
 	NmId *int64 `json:"nmId,omitempty"`
 	// Дата заказа на возврат
@@ -57,6 +57,10 @@ type ItemReturns200ResponseReportInner struct {
 	SubjectName *string `json:"subjectName,omitempty"`
 	// Размер
 	TechSize *string `json:"techSize,omitempty"`
+	// Способ возврата. Только для трансграничных возвратов
+	RepaymentMethod *string `json:"repaymentMethod,omitempty"`
+	// Трек-номер. Только для трансграничных возвратов
+	TrackingNumber *string `json:"trackingNumber,omitempty"`
 }
 
 // NewItemReturns200ResponseReportInner instantiates a new ItemReturns200ResponseReportInner object
@@ -215,49 +219,6 @@ func (o *ItemReturns200ResponseReportInner) SetDstOfficeAddress(v string) {
 	o.DstOfficeAddress = &v
 }
 
-// GetKiz returns the Kiz field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ItemReturns200ResponseReportInner) GetKiz() string {
-	if o == nil || IsNil(o.Kiz.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.Kiz.Get()
-}
-
-// GetKizOk returns a tuple with the Kiz field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ItemReturns200ResponseReportInner) GetKizOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Kiz.Get(), o.Kiz.IsSet()
-}
-
-// HasKiz returns a boolean if a field has been set.
-func (o *ItemReturns200ResponseReportInner) HasKiz() bool {
-	if o != nil && o.Kiz.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetKiz gets a reference to the given NullableString and assigns it to the Kiz field.
-func (o *ItemReturns200ResponseReportInner) SetKiz(v string) {
-	o.Kiz.Set(&v)
-}
-
-// SetKizNil sets the value for Kiz to be an explicit nil
-func (o *ItemReturns200ResponseReportInner) SetKizNil() {
-	o.Kiz.Set(nil)
-}
-
-// UnsetKiz ensures that no value is present for Kiz, not even an explicit nil
-func (o *ItemReturns200ResponseReportInner) UnsetKiz() {
-	o.Kiz.Unset()
-}
-
 // GetDstOfficeId returns the DstOfficeId field value if set, zero value otherwise.
 func (o *ItemReturns200ResponseReportInner) GetDstOfficeId() int64 {
 	if o == nil || IsNil(o.DstOfficeId) {
@@ -331,6 +292,49 @@ func (o *ItemReturns200ResponseReportInner) SetExpiredDtNil() {
 // UnsetExpiredDt ensures that no value is present for ExpiredDt, not even an explicit nil
 func (o *ItemReturns200ResponseReportInner) UnsetExpiredDt() {
 	o.ExpiredDt.Unset()
+}
+
+// GetKiz returns the Kiz field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ItemReturns200ResponseReportInner) GetKiz() string {
+	if o == nil || IsNil(o.Kiz.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Kiz.Get()
+}
+
+// GetKizOk returns a tuple with the Kiz field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ItemReturns200ResponseReportInner) GetKizOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Kiz.Get(), o.Kiz.IsSet()
+}
+
+// HasKiz returns a boolean if a field has been set.
+func (o *ItemReturns200ResponseReportInner) HasKiz() bool {
+	if o != nil && o.Kiz.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetKiz gets a reference to the given NullableString and assigns it to the Kiz field.
+func (o *ItemReturns200ResponseReportInner) SetKiz(v string) {
+	o.Kiz.Set(&v)
+}
+
+// SetKizNil sets the value for Kiz to be an explicit nil
+func (o *ItemReturns200ResponseReportInner) SetKizNil() {
+	o.Kiz.Set(nil)
+}
+
+// UnsetKiz ensures that no value is present for Kiz, not even an explicit nil
+func (o *ItemReturns200ResponseReportInner) UnsetKiz() {
+	o.Kiz.Unset()
 }
 
 // GetNmId returns the NmId field value if set, zero value otherwise.
@@ -728,6 +732,70 @@ func (o *ItemReturns200ResponseReportInner) SetTechSize(v string) {
 	o.TechSize = &v
 }
 
+// GetRepaymentMethod returns the RepaymentMethod field value if set, zero value otherwise.
+func (o *ItemReturns200ResponseReportInner) GetRepaymentMethod() string {
+	if o == nil || IsNil(o.RepaymentMethod) {
+		var ret string
+		return ret
+	}
+	return *o.RepaymentMethod
+}
+
+// GetRepaymentMethodOk returns a tuple with the RepaymentMethod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ItemReturns200ResponseReportInner) GetRepaymentMethodOk() (*string, bool) {
+	if o == nil || IsNil(o.RepaymentMethod) {
+		return nil, false
+	}
+	return o.RepaymentMethod, true
+}
+
+// HasRepaymentMethod returns a boolean if a field has been set.
+func (o *ItemReturns200ResponseReportInner) HasRepaymentMethod() bool {
+	if o != nil && !IsNil(o.RepaymentMethod) {
+		return true
+	}
+
+	return false
+}
+
+// SetRepaymentMethod gets a reference to the given string and assigns it to the RepaymentMethod field.
+func (o *ItemReturns200ResponseReportInner) SetRepaymentMethod(v string) {
+	o.RepaymentMethod = &v
+}
+
+// GetTrackingNumber returns the TrackingNumber field value if set, zero value otherwise.
+func (o *ItemReturns200ResponseReportInner) GetTrackingNumber() string {
+	if o == nil || IsNil(o.TrackingNumber) {
+		var ret string
+		return ret
+	}
+	return *o.TrackingNumber
+}
+
+// GetTrackingNumberOk returns a tuple with the TrackingNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ItemReturns200ResponseReportInner) GetTrackingNumberOk() (*string, bool) {
+	if o == nil || IsNil(o.TrackingNumber) {
+		return nil, false
+	}
+	return o.TrackingNumber, true
+}
+
+// HasTrackingNumber returns a boolean if a field has been set.
+func (o *ItemReturns200ResponseReportInner) HasTrackingNumber() bool {
+	if o != nil && !IsNil(o.TrackingNumber) {
+		return true
+	}
+
+	return false
+}
+
+// SetTrackingNumber gets a reference to the given string and assigns it to the TrackingNumber field.
+func (o *ItemReturns200ResponseReportInner) SetTrackingNumber(v string) {
+	o.TrackingNumber = &v
+}
+
 func (o ItemReturns200ResponseReportInner) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -750,14 +818,14 @@ func (o ItemReturns200ResponseReportInner) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.DstOfficeAddress) {
 		toSerialize["dstOfficeAddress"] = o.DstOfficeAddress
 	}
-	if o.Kiz.IsSet() {
-		toSerialize["kiz"] = o.Kiz.Get()
-	}
 	if !IsNil(o.DstOfficeId) {
 		toSerialize["dstOfficeId"] = o.DstOfficeId
 	}
 	if o.ExpiredDt.IsSet() {
 		toSerialize["expiredDt"] = o.ExpiredDt.Get()
+	}
+	if o.Kiz.IsSet() {
+		toSerialize["kiz"] = o.Kiz.Get()
 	}
 	if !IsNil(o.NmId) {
 		toSerialize["nmId"] = o.NmId
@@ -794,6 +862,12 @@ func (o ItemReturns200ResponseReportInner) ToMap() (map[string]interface{}, erro
 	}
 	if !IsNil(o.TechSize) {
 		toSerialize["techSize"] = o.TechSize
+	}
+	if !IsNil(o.RepaymentMethod) {
+		toSerialize["repaymentMethod"] = o.RepaymentMethod
+	}
+	if !IsNil(o.TrackingNumber) {
+		toSerialize["trackingNumber"] = o.TrackingNumber
 	}
 	return toSerialize, nil
 }
