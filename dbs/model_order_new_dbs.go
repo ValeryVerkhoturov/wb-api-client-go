@@ -68,7 +68,7 @@ type OrderNewDBS struct {
 	// Признак заказа товара с нулевым остатком:   - `false` — заказ сделан на товар с ненулевым остатком   - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену
 	IsZeroOrder *bool `json:"isZeroOrder,omitempty"`
 	// ID стикера. Отображается только для заказов в ПВЗ
-	WbStickerId *int64 `json:"wbStickerId,omitempty"`
+	WbStickerId NullableInt64 `json:"wbStickerId,omitempty"`
 }
 
 // NewOrderNewDBS instantiates a new OrderNewDBS object
@@ -901,36 +901,47 @@ func (o *OrderNewDBS) SetIsZeroOrder(v bool) {
 	o.IsZeroOrder = &v
 }
 
-// GetWbStickerId returns the WbStickerId field value if set, zero value otherwise.
+// GetWbStickerId returns the WbStickerId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OrderNewDBS) GetWbStickerId() int64 {
-	if o == nil || IsNil(o.WbStickerId) {
+	if o == nil || IsNil(o.WbStickerId.Get()) {
 		var ret int64
 		return ret
 	}
-	return *o.WbStickerId
+	return *o.WbStickerId.Get()
 }
 
 // GetWbStickerIdOk returns a tuple with the WbStickerId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *OrderNewDBS) GetWbStickerIdOk() (*int64, bool) {
-	if o == nil || IsNil(o.WbStickerId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.WbStickerId, true
+	return o.WbStickerId.Get(), o.WbStickerId.IsSet()
 }
 
 // HasWbStickerId returns a boolean if a field has been set.
 func (o *OrderNewDBS) HasWbStickerId() bool {
-	if o != nil && !IsNil(o.WbStickerId) {
+	if o != nil && o.WbStickerId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetWbStickerId gets a reference to the given int64 and assigns it to the WbStickerId field.
+// SetWbStickerId gets a reference to the given NullableInt64 and assigns it to the WbStickerId field.
 func (o *OrderNewDBS) SetWbStickerId(v int64) {
-	o.WbStickerId = &v
+	o.WbStickerId.Set(&v)
+}
+
+// SetWbStickerIdNil sets the value for WbStickerId to be an explicit nil
+func (o *OrderNewDBS) SetWbStickerIdNil() {
+	o.WbStickerId.Set(nil)
+}
+
+// UnsetWbStickerId ensures that no value is present for WbStickerId, not even an explicit nil
+func (o *OrderNewDBS) UnsetWbStickerId() {
+	o.WbStickerId.Unset()
 }
 
 func (o OrderNewDBS) MarshalJSON() ([]byte, error) {
@@ -1018,8 +1029,8 @@ func (o OrderNewDBS) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsZeroOrder) {
 		toSerialize["isZeroOrder"] = o.IsZeroOrder
 	}
-	if !IsNil(o.WbStickerId) {
-		toSerialize["wbStickerId"] = o.WbStickerId
+	if o.WbStickerId.IsSet() {
+		toSerialize["wbStickerId"] = o.WbStickerId.Get()
 	}
 	return toSerialize, nil
 }
