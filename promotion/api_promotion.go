@@ -247,7 +247,8 @@ type PromotionAPI interface {
 	/*
 			GetV1Advert Информация о медиакампании
 
-			Метод возвращает информацию о кампании [WB Медиа](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.
+			Метод возвращает информацию о [медиакампании](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.
+		Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).
 
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 		| Тип | Период | Лимит | Интервал | Всплеск |
@@ -272,6 +273,7 @@ type PromotionAPI interface {
 			GetV1Adverts Список медиакампаний
 
 			Метод возвращает список всех [медиакампаний](https://dev.wildberries.ru/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.
+		Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).
 
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 		| Тип | Период | Лимит | Интервал | Всплеск |
@@ -420,6 +422,7 @@ type PromotionAPI interface {
 			GetV1Count Количество медиакампаний
 
 			Метод возвращает количество [медиакампаний](https://dev.wildberries.ru/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.
+		Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).
 
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 		| Тип | Период | Лимит | Интервал | Всплеск |
@@ -966,7 +969,7 @@ type PromotionAPI interface {
 		**Сервисному** токену,
 		**Базовому** токену **с секретом**
 
-		Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+		Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 		| Период | Лимит | Интервал | Всплеск |
@@ -992,7 +995,7 @@ type PromotionAPI interface {
 		**Сервисному** токену,
 		**Базовому** токену **с секретом**
 
-		Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+		Метод формирует статистику по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 		| Период | Лимит | Интервал | Всплеск |
@@ -1018,7 +1021,7 @@ type PromotionAPI interface {
 		**Сервисному** токену,
 		**Базовому** токену **с секретом**
 
-		Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+		Метод формирует статистику по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 		| Период | Лимит | Интервал | Всплеск |
@@ -1091,7 +1094,8 @@ type PromotionAPI interface {
 	/*
 			PostV1Stats Статистика медиакампаний
 
-			Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).
+			Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).
+		Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).
 
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 		| Тип | Период | Лимит | Интервал | Всплеск |
@@ -2802,7 +2806,8 @@ func (r ApiGetV1AdvertRequest) Execute() (*GetV1AdvertResponse200, *http.Respons
 /*
 GetV1Advert Информация о медиакампании
 
-Метод возвращает информацию о кампании [WB Медиа](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.
+Метод возвращает информацию о [медиакампании](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.
+Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 | Тип | Период | Лимит | Интервал | Всплеск |
@@ -3002,6 +3007,7 @@ func (r ApiGetV1AdvertsRequest) Execute() ([]GetV1AdvertsResponse200Inner, *http
 GetV1Adverts Список медиакампаний
 
 Метод возвращает список всех [медиакампаний](https://dev.wildberries.ru/openapi/promotion#tag/media/operation/getV1Advert) продавца по их типам и статусам.
+Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 | Тип | Период | Лимит | Интервал | Всплеск |
@@ -4086,6 +4092,7 @@ func (r ApiGetV1CountRequest) Execute() (*GetV1CountResponse200, *http.Response,
 GetV1Count Количество медиакампаний
 
 Метод возвращает количество [медиакампаний](https://dev.wildberries.ru/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.
+Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 | Тип | Период | Лимит | Интервал | Всплеск |
@@ -7683,7 +7690,7 @@ PostV1MediaCampaignsStats Статистика медиакампаний
 **Сервисному** токену,
 **Базовому** токену **с секретом**
 
-Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 | Период | Лимит | Интервал | Всплеск |
@@ -7886,7 +7893,7 @@ PostV1MediaCreativesStats Статистика креативов медиака
 **Сервисному** токену,
 **Базовому** токену **с секретом**
 
-Метод формирует статистику по креативам кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+Метод формирует статистику по креативам кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 | Период | Лимит | Интервал | Всплеск |
@@ -8089,7 +8096,7 @@ PostV1MediaGroupsStats Статистика групп объявлений
 **Сервисному** токену,
 **Базовому** токену **с секретом**
 
-Метод формирует статистику по группам объявлений для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+Метод формирует статистику по группам объявлений для кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 | Период | Лимит | Интервал | Всплеск |
@@ -8605,6 +8612,7 @@ func (r ApiPostV1StatsRequest) Execute() ([]PostV1StatsResponse200Inner, *http.R
 /*
 PostV1Stats Статистика медиакампаний
 
+Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).
 Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:

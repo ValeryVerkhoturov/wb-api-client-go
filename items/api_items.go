@@ -815,6 +815,37 @@ type ItemsAPI interface {
 	GetV3DbwWarehousesWarehouseIdContactsExecute(r ApiGetV3DbwWarehousesWarehouseIdContactsRequest) (*GetV3DbwWarehousesWarehouseIdContactsResponse200, *http.Response, error)
 
 	/*
+			GetV3MediaTaskIdStatus Проверить статус загрузки медиафайлов
+
+			Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
+		**Персональному** токену,
+		**Сервисному** токену,
+		**Базовому** токену **с секретом**
+
+		Метод возвращает статус загрузки медиафайлов.
+
+		Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ `200` со `"status":"success"` только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.
+
+		Статус может быть только `success`.
+
+		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
+		| Период | Лимит | Интервал | Всплеск |
+		| --- | --- | --- | --- |
+		| 1 мин | 200 запросов | 300 мс | 5 запросов |
+
+		Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+
+			@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+			@param taskId ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave)
+			@return ApiGetV3MediaTaskIdStatusRequest
+	*/
+	GetV3MediaTaskIdStatus(ctx context.Context, taskId string) ApiGetV3MediaTaskIdStatusRequest
+
+	// GetV3MediaTaskIdStatusExecute executes the request
+	//  @return GetV3MediaTaskIdStatus200Response
+	GetV3MediaTaskIdStatusExecute(r ApiGetV3MediaTaskIdStatusRequest) (*GetV3MediaTaskIdStatus200Response, *http.Response, error)
+
+	/*
 			GetV3Offices Получить список складов WB
 
 			Метод возвращает список складов WB для привязки к складу продавца при его [создании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/postV3Warehouses) или [редактировании](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehouses/operation/putV3WarehousesWarehouseId).
@@ -1647,17 +1678,17 @@ type ItemsAPI interface {
 
 			Метод загружает и добавляет один медиафайл к карточке товара.
 		Требования к изображениям:
-		\* максимум изображений для одной карточки товара — 30
+		\* максимум изображений для одной карточки товара — 30
 		\* минимальное разрешение — 700x900 px
-		\* максимальный размер — 32 Мб
-		\* минимальное качество — 65%
-		\* форматы — JPG, PNG, BMP, GIF (статичные), WebP
+		\* максимальный размер — 32 Мб
+		\* минимальное качество — 65%
+		\* форматы — JPG, PNG, BMP, GIF (статичные), WebP
 		Требования к видео:
-		\* максимум одно видео для одной карточки товара
-		\* максимальный размер — 50 Мб
-		\* форматы — MOV, MP4
+		\* максимум одно видео для одной карточки товара
+		\* максимальный размер — 50 Мб
+		\* форматы — MOV, MP4
 
-		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**:
+		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**:
 		| Тип | Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- | --- |
 		| Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов |
@@ -1677,8 +1708,8 @@ type ItemsAPI interface {
 	PostV3MediaFile(ctx context.Context) ApiPostV3MediaFileRequest
 
 	// PostV3MediaFileExecute executes the request
-	//  @return PostV3MediaFileResponse200
-	PostV3MediaFileExecute(r ApiPostV3MediaFileRequest) (*PostV3MediaFileResponse200, *http.Response, error)
+	//  @return PostV3MediaFile200Response
+	PostV3MediaFileExecute(r ApiPostV3MediaFileRequest) (*PostV3MediaFile200Response, *http.Response, error)
 
 	/*
 			PostV3MediaSave Загрузить медиафайлы по ссылкам
@@ -1692,18 +1723,18 @@ type ItemsAPI interface {
 		\* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной.
 		Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \*\*Google Drive\*\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы.
 		Требования к изображениям:
-		\* максимум изображений для одной карточки товара — 30
-		\* минимальное разрешение — 700×900 px
-		\* максимальный размер — 32 Мб
-		\* минимальное качество — 65%
-		\* форматы — JPG, PNG, BMP, GIF (статичные), WebP
+		\* максимум изображений для одной карточки товара — 30
+		\* минимальное разрешение — 700x900 px
+		\* максимальный размер — 32 Мб
+		\* минимальное качество — 65%
+		\* форматы — JPG, PNG, BMP, GIF (статичные), WebP
 		Требования к видео:
-		\* максимум одно видео для одной карточки товара
-		\* максимальный размер — 50 Мб
-		\* форматы — MOV, MP4
+		\* максимум одно видео для одной карточки товара
+		\* максимальный размер — 50 Мб
+		\* форматы — MOV, MP4
 		Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.
 
-		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**:
+		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**:
 		| Тип | Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- | --- |
 		| Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов |
@@ -1723,8 +1754,8 @@ type ItemsAPI interface {
 	PostV3MediaSave(ctx context.Context) ApiPostV3MediaSaveRequest
 
 	// PostV3MediaSaveExecute executes the request
-	//  @return PostV3MediaSaveResponse200
-	PostV3MediaSaveExecute(r ApiPostV3MediaSaveRequest) (*PostV3MediaSaveResponse200, *http.Response, error)
+	//  @return PostV3MediaFile200Response
+	PostV3MediaSaveExecute(r ApiPostV3MediaSaveRequest) (*PostV3MediaFile200Response, *http.Response, error)
 
 	/*
 			PostV3StocksWarehouseId Получить остатки товаров
@@ -1734,7 +1765,7 @@ type ItemsAPI interface {
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
-		| 1 мин | 300 запросов | 200 мс | 20 запросов |
+		| 1 мин | 3 запроса | 20 сек | 2 запроса |
 		Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 		---
@@ -1822,7 +1853,7 @@ type ItemsAPI interface {
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
-		| 1 мин | 300 запросов | 200 мс | 20 запросов |
+		| 1 мин | 3 запроса | 20 сек | 2 запроса |
 		Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 		---
@@ -6562,6 +6593,169 @@ func (a *ItemsAPIService) GetV3DbwWarehousesWarehouseIdContactsExecute(r ApiGetV
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGetV3MediaTaskIdStatusRequest struct {
+	ctx        context.Context
+	ApiService ItemsAPI
+	taskId     string
+}
+
+func (r ApiGetV3MediaTaskIdStatusRequest) Execute() (*GetV3MediaTaskIdStatus200Response, *http.Response, error) {
+	return r.ApiService.GetV3MediaTaskIdStatusExecute(r)
+}
+
+/*
+GetV3MediaTaskIdStatus Проверить статус загрузки медиафайлов
+
+Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
+**Персональному** токену,
+**Сервисному** токену,
+**Базовому** токену **с секретом**
+
+Метод возвращает статус загрузки медиафайлов.
+
+Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ `200` со `"status":"success"` только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.
+
+Статус может быть только `success`.
+
+[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
+| Период | Лимит | Интервал | Всплеск |
+| --- | --- | --- | --- |
+| 1 мин | 200 запросов | 300 мс | 5 запросов |
+
+Library doc: https://valeryverkhoturov.github.io/wb-api-client-docs/reference/api/items/get-api-content-v3-media-taskid-status
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param taskId ID задания на загрузку из ответов методов загрузки:   - [медиафайла](./item-management#tag/mediaFiles/operation/postV3MediaFile)   - [медиафайлов по ссылкам](./item-management#tag/mediaFiles/operation/postV3MediaSave)
+	@return ApiGetV3MediaTaskIdStatusRequest
+*/
+func (a *ItemsAPIService) GetV3MediaTaskIdStatus(ctx context.Context, taskId string) ApiGetV3MediaTaskIdStatusRequest {
+	return ApiGetV3MediaTaskIdStatusRequest{
+		ApiService: a,
+		ctx:        ctx,
+		taskId:     taskId,
+	}
+}
+
+// Execute executes the request
+//
+//	@return GetV3MediaTaskIdStatus200Response
+func (a *ItemsAPIService) GetV3MediaTaskIdStatusExecute(r ApiGetV3MediaTaskIdStatusRequest) (*GetV3MediaTaskIdStatus200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetV3MediaTaskIdStatus200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ItemsAPIService.GetV3MediaTaskIdStatus")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/content/v3/media/{taskId}/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"taskId"+"}", url.PathEscape(parameterValueToString(r.taskId, "taskId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/problem+json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v GetV2ObjectParentAll401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v Response4XX
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v MediaErrors
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v GetV2ObjectParentAll401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetV3OfficesRequest struct {
 	ctx        context.Context
 	ApiService ItemsAPI
@@ -10796,7 +10990,7 @@ func (r ApiPostV3MediaFileRequest) XNmId(xNmId string) ApiPostV3MediaFileRequest
 	return r
 }
 
-// Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;.  Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов.
+// Номер медиафайла на загрузку, начинается с &#x60;1&#x60;. При загрузке видео всегда указывайте &#x60;1&#x60;. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов
 func (r ApiPostV3MediaFileRequest) XPhotoNumber(xPhotoNumber int64) ApiPostV3MediaFileRequest {
 	r.xPhotoNumber = &xPhotoNumber
 	return r
@@ -10807,7 +11001,7 @@ func (r ApiPostV3MediaFileRequest) Uploadfile(uploadfile *os.File) ApiPostV3Medi
 	return r
 }
 
-func (r ApiPostV3MediaFileRequest) Execute() (*PostV3MediaFileResponse200, *http.Response, error) {
+func (r ApiPostV3MediaFileRequest) Execute() (*PostV3MediaFile200Response, *http.Response, error) {
 	return r.ApiService.PostV3MediaFileExecute(r)
 }
 
@@ -10816,17 +11010,17 @@ PostV3MediaFile Загрузить медиафайл
 
 Метод загружает и добавляет один медиафайл к карточке товара.
 Требования к изображениям:
-\* максимум изображений для одной карточки товара — 30
+\* максимум изображений для одной карточки товара — 30
 \* минимальное разрешение — 700x900 px
-\* максимальный размер — 32 Мб
-\* минимальное качество — 65%
-\* форматы — JPG, PNG, BMP, GIF (статичные), WebP
+\* максимальный размер — 32 Мб
+\* минимальное качество — 65%
+\* форматы — JPG, PNG, BMP, GIF (статичные), WebP
 Требования к видео:
-\* максимум одно видео для одной карточки товара
-\* максимальный размер — 50 Мб
-\* форматы — MOV, MP4
+\* максимум одно видео для одной карточки товара
+\* максимальный размер — 50 Мб
+\* форматы — MOV, MP4
 
-[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**:
+[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**:
 | Тип | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- | --- |
 | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов |
@@ -10852,13 +11046,13 @@ func (a *ItemsAPIService) PostV3MediaFile(ctx context.Context) ApiPostV3MediaFil
 
 // Execute executes the request
 //
-//	@return PostV3MediaFileResponse200
-func (a *ItemsAPIService) PostV3MediaFileExecute(r ApiPostV3MediaFileRequest) (*PostV3MediaFileResponse200, *http.Response, error) {
+//	@return PostV3MediaFile200Response
+func (a *ItemsAPIService) PostV3MediaFileExecute(r ApiPostV3MediaFileRequest) (*PostV3MediaFile200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *PostV3MediaFileResponse200
+		localVarReturnValue *PostV3MediaFile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ItemsAPIService.PostV3MediaFile")
@@ -10876,6 +11070,9 @@ func (a *ItemsAPIService) PostV3MediaFileExecute(r ApiPostV3MediaFileRequest) (*
 	}
 	if r.xPhotoNumber == nil {
 		return localVarReturnValue, nil, reportError("xPhotoNumber is required and must be specified")
+	}
+	if r.uploadfile == nil {
+		return localVarReturnValue, nil, reportError("uploadfile is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -11014,7 +11211,7 @@ func (r ApiPostV3MediaSaveRequest) PostV3MediaSaveRequest(postV3MediaSaveRequest
 	return r
 }
 
-func (r ApiPostV3MediaSaveRequest) Execute() (*PostV3MediaSaveResponse200, *http.Response, error) {
+func (r ApiPostV3MediaSaveRequest) Execute() (*PostV3MediaFile200Response, *http.Response, error) {
 	return r.ApiService.PostV3MediaSaveExecute(r)
 }
 
@@ -11030,18 +11227,18 @@ PostV3MediaSave Загрузить медиафайлы по ссылкам
 \* ссылка ведёт прямо на файл. Убедитесь, что ссылка не ведёт на страницу предпросмотра или авторизации. Ссылка должна заканчиваться на имя файла с расширением — например, `/file\_name.jpg`. Если по ссылке открывается текстовая страница TXT или HTML, ссылка считается некорректной.
 Помните, что некоторые хранилища не формируют прямые ссылки и поэтому не подходят для использования. К таким хранилищам относится, например, \*\*Google Drive\*\*, который формирует ссылки только на предпросмотр файла либо на служебные страницы.
 Требования к изображениям:
-\* максимум изображений для одной карточки товара — 30
-\* минимальное разрешение — 700×900 px
-\* максимальный размер — 32 Мб
-\* минимальное качество — 65%
-\* форматы — JPG, PNG, BMP, GIF (статичные), WebP
+\* максимум изображений для одной карточки товара — 30
+\* минимальное разрешение — 700x900 px
+\* максимальный размер — 32 Мб
+\* минимальное качество — 65%
+\* форматы — JPG, PNG, BMP, GIF (статичные), WebP
 Требования к видео:
-\* максимум одно видео для одной карточки товара
-\* максимальный размер — 50 Мб
-\* форматы — MOV, MP4
+\* максимум одно видео для одной карточки товара
+\* максимальный размер — 50 Мб
+\* форматы — MOV, MP4
 Если видео или хотя бы одно изображение в запросе не соответствует требованиям, то даже при успешном ответе (`200`) ни одно изображение/видео не загрузится.
 
-[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**:
+[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**:
 | Тип | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- | --- |
 | Персональный | 1 мин | 100 запросов | 600 мс | 5 запросов |
@@ -11067,13 +11264,13 @@ func (a *ItemsAPIService) PostV3MediaSave(ctx context.Context) ApiPostV3MediaSav
 
 // Execute executes the request
 //
-//	@return PostV3MediaSaveResponse200
-func (a *ItemsAPIService) PostV3MediaSaveExecute(r ApiPostV3MediaSaveRequest) (*PostV3MediaSaveResponse200, *http.Response, error) {
+//	@return PostV3MediaFile200Response
+func (a *ItemsAPIService) PostV3MediaSaveExecute(r ApiPostV3MediaSaveRequest) (*PostV3MediaFile200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *PostV3MediaSaveResponse200
+		localVarReturnValue *PostV3MediaFile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ItemsAPIService.PostV3MediaSave")
@@ -11186,17 +11383,6 @@ func (a *ItemsAPIService) PostV3MediaSaveExecute(r ApiPostV3MediaSaveRequest) (*
 			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 422 {
-			var v MediaErrors
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v GetV2ObjectParentAll401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -11246,7 +11432,7 @@ PostV3StocksWarehouseId Получить остатки товаров
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
-| 1 мин | 300 запросов | 200 мс | 20 запросов |
+| 1 мин | 3 запроса | 20 сек | 2 запроса |
 Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 ---
@@ -11815,7 +12001,7 @@ PutV3StocksWarehouseId Обновить остатки товаров
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
-| 1 мин | 300 запросов | 200 мс | 20 запросов |
+| 1 мин | 3 запроса | 20 сек | 2 запроса |
 Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 ---

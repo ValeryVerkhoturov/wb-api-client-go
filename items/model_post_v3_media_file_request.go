@@ -11,7 +11,9 @@ API version: items
 package items
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 	"os"
 )
 
@@ -20,8 +22,7 @@ var _ MappedNullable = &PostV3MediaFileRequest{}
 
 // PostV3MediaFileRequest struct for PostV3MediaFileRequest
 type PostV3MediaFileRequest struct {
-	Uploadfile           **os.File `json:"uploadfile,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Uploadfile *os.File `json:"uploadfile"`
 }
 
 type _PostV3MediaFileRequest PostV3MediaFileRequest
@@ -30,8 +31,9 @@ type _PostV3MediaFileRequest PostV3MediaFileRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostV3MediaFileRequest() *PostV3MediaFileRequest {
+func NewPostV3MediaFileRequest(uploadfile *os.File) *PostV3MediaFileRequest {
 	this := PostV3MediaFileRequest{}
+	this.Uploadfile = uploadfile
 	return &this
 }
 
@@ -43,36 +45,28 @@ func NewPostV3MediaFileRequestWithDefaults() *PostV3MediaFileRequest {
 	return &this
 }
 
-// GetUploadfile returns the Uploadfile field value if set, zero value otherwise.
+// GetUploadfile returns the Uploadfile field value
 func (o *PostV3MediaFileRequest) GetUploadfile() *os.File {
-	if o == nil || IsNil(o.Uploadfile) {
+	if o == nil {
 		var ret *os.File
 		return ret
 	}
-	return *o.Uploadfile
+
+	return o.Uploadfile
 }
 
-// GetUploadfileOk returns a tuple with the Uploadfile field value if set, nil otherwise
+// GetUploadfileOk returns a tuple with the Uploadfile field value
 // and a boolean to check if the value has been set.
 func (o *PostV3MediaFileRequest) GetUploadfileOk() (**os.File, bool) {
-	if o == nil || IsNil(o.Uploadfile) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Uploadfile, true
+	return &o.Uploadfile, true
 }
 
-// HasUploadfile returns a boolean if a field has been set.
-func (o *PostV3MediaFileRequest) HasUploadfile() bool {
-	if o != nil && !IsNil(o.Uploadfile) {
-		return true
-	}
-
-	return false
-}
-
-// SetUploadfile gets a reference to the given *os.File and assigns it to the Uploadfile field.
+// SetUploadfile sets field value
 func (o *PostV3MediaFileRequest) SetUploadfile(v *os.File) {
-	o.Uploadfile = &v
+	o.Uploadfile = v
 }
 
 func (o PostV3MediaFileRequest) MarshalJSON() ([]byte, error) {
@@ -85,34 +79,43 @@ func (o PostV3MediaFileRequest) MarshalJSON() ([]byte, error) {
 
 func (o PostV3MediaFileRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Uploadfile) {
-		toSerialize["uploadfile"] = o.Uploadfile
-	}
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
+	toSerialize["uploadfile"] = o.Uploadfile
 	return toSerialize, nil
 }
 
 func (o *PostV3MediaFileRequest) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"uploadfile",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varPostV3MediaFileRequest := _PostV3MediaFileRequest{}
 
-	err = json.Unmarshal(data, &varPostV3MediaFileRequest)
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varPostV3MediaFileRequest)
 
 	if err != nil {
 		return err
 	}
 
 	*o = PostV3MediaFileRequest(varPostV3MediaFileRequest)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "uploadfile")
-		o.AdditionalProperties = additionalProperties
-	}
 
 	return err
 }

@@ -31,15 +31,6 @@ type GetUsersResponseUsersInner struct {
 	Email *string `json:"email,omitempty"`
 	// Является ли пользователь владельцем профиля продавца
 	IsOwner *bool `json:"isOwner,omitempty"`
-	// Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
-	// Deprecated
-	FirstName *string `json:"firstName,omitempty"`
-	// Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
-	// Deprecated
-	SecondName *string `json:"secondName,omitempty"`
-	// Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
-	// Deprecated
-	Patronymic *string `json:"patronymic,omitempty"`
 	// Может ли пользователь одобрять возвраты товаров
 	GoodsReturn *bool `json:"goodsReturn,omitempty"`
 	// Приглашён ли пользователь
@@ -258,111 +249,6 @@ func (o *GetUsersResponseUsersInner) SetIsOwner(v bool) {
 	o.IsOwner = &v
 }
 
-// GetFirstName returns the FirstName field value if set, zero value otherwise.
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetFirstName() string {
-	if o == nil || IsNil(o.FirstName) {
-		var ret string
-		return ret
-	}
-	return *o.FirstName
-}
-
-// GetFirstNameOk returns a tuple with the FirstName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetFirstNameOk() (*string, bool) {
-	if o == nil || IsNil(o.FirstName) {
-		return nil, false
-	}
-	return o.FirstName, true
-}
-
-// HasFirstName returns a boolean if a field has been set.
-func (o *GetUsersResponseUsersInner) HasFirstName() bool {
-	if o != nil && !IsNil(o.FirstName) {
-		return true
-	}
-
-	return false
-}
-
-// SetFirstName gets a reference to the given string and assigns it to the FirstName field.
-// Deprecated
-func (o *GetUsersResponseUsersInner) SetFirstName(v string) {
-	o.FirstName = &v
-}
-
-// GetSecondName returns the SecondName field value if set, zero value otherwise.
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetSecondName() string {
-	if o == nil || IsNil(o.SecondName) {
-		var ret string
-		return ret
-	}
-	return *o.SecondName
-}
-
-// GetSecondNameOk returns a tuple with the SecondName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetSecondNameOk() (*string, bool) {
-	if o == nil || IsNil(o.SecondName) {
-		return nil, false
-	}
-	return o.SecondName, true
-}
-
-// HasSecondName returns a boolean if a field has been set.
-func (o *GetUsersResponseUsersInner) HasSecondName() bool {
-	if o != nil && !IsNil(o.SecondName) {
-		return true
-	}
-
-	return false
-}
-
-// SetSecondName gets a reference to the given string and assigns it to the SecondName field.
-// Deprecated
-func (o *GetUsersResponseUsersInner) SetSecondName(v string) {
-	o.SecondName = &v
-}
-
-// GetPatronymic returns the Patronymic field value if set, zero value otherwise.
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetPatronymic() string {
-	if o == nil || IsNil(o.Patronymic) {
-		var ret string
-		return ret
-	}
-	return *o.Patronymic
-}
-
-// GetPatronymicOk returns a tuple with the Patronymic field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// Deprecated
-func (o *GetUsersResponseUsersInner) GetPatronymicOk() (*string, bool) {
-	if o == nil || IsNil(o.Patronymic) {
-		return nil, false
-	}
-	return o.Patronymic, true
-}
-
-// HasPatronymic returns a boolean if a field has been set.
-func (o *GetUsersResponseUsersInner) HasPatronymic() bool {
-	if o != nil && !IsNil(o.Patronymic) {
-		return true
-	}
-
-	return false
-}
-
-// SetPatronymic gets a reference to the given string and assigns it to the Patronymic field.
-// Deprecated
-func (o *GetUsersResponseUsersInner) SetPatronymic(v string) {
-	o.Patronymic = &v
-}
-
 // GetGoodsReturn returns the GoodsReturn field value if set, zero value otherwise.
 func (o *GetUsersResponseUsersInner) GetGoodsReturn() bool {
 	if o == nil || IsNil(o.GoodsReturn) {
@@ -529,15 +415,6 @@ func (o GetUsersResponseUsersInner) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IsOwner) {
 		toSerialize["isOwner"] = o.IsOwner
-	}
-	if !IsNil(o.FirstName) {
-		toSerialize["firstName"] = o.FirstName
-	}
-	if !IsNil(o.SecondName) {
-		toSerialize["secondName"] = o.SecondName
-	}
-	if !IsNil(o.Patronymic) {
-		toSerialize["patronymic"] = o.Patronymic
 	}
 	if !IsNil(o.GoodsReturn) {
 		toSerialize["goodsReturn"] = o.GoodsReturn

@@ -73,7 +73,7 @@ type ModelsSupplyDetails struct {
 	Discrepancies *int64 `json:"discrepancies,omitempty"`
 	// Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2`
 	IsBoxOnPallet *bool `json:"isBoxOnPallet,omitempty"`
-	// Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`. Возвращается, если есть расхождения, зафиксированные при приёмке поставки
+	// Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`. Возвращается только для поставок `\"boxTypeID\": 5` в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки. Если расхождения обнаружатся после приёмки поставки, значение будет изменено
 	CorrectedQuantity *int64 `json:"correctedQuantity,omitempty"`
 }
 

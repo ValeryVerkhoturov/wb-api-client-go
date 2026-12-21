@@ -1,4 +1,4 @@
-module github.com/ValeryVerkhoturov/wb-api-client-go/v10
+module github.com/ValeryVerkhoturov/wb-api-client-go/v11
 
 go 1.21
 

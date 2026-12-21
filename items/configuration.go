@@ -16,7 +16,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/ValeryVerkhoturov/wb-api-client-go/v10/internal/secrecy"
+	"github.com/ValeryVerkhoturov/wb-api-client-go/v11/internal/secrecy"
 )
 
 // contextKeys are used to identify the type of value in the context.
@@ -336,6 +336,12 @@ func NewConfiguration() *Configuration {
 			"ItemsAPIService.GetV3DbwWarehousesWarehouseIdContacts": {
 				{
 					URL:         "https://marketplace-api.wildberries.ru",
+					Description: "No description provided",
+				},
+			},
+			"ItemsAPIService.GetV3MediaTaskIdStatus": {
+				{
+					URL:         "https://content-api.wildberries.ru",
 					Description: "No description provided",
 				},
 			},

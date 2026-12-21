@@ -22,6 +22,8 @@ type PostV2GetCardsListResponse200CardsInnerDocuments struct {
 	// Список документов и результаты проверки каждого документа
 	Items          []PostV2GetCardsListResponse200CardsInnerDocumentsItemsInner    `json:"items,omitempty"`
 	OverallVerdict *PostV2GetCardsListResponse200CardsInnerDocumentsOverallVerdict `json:"overallVerdict,omitempty"`
+	// Список документов с ошибками
+	Issues []PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner `json:"issues,omitempty"`
 	// Подтверждение продавца, что для товара не требуются разрешительные документы:   - `true` —  продавец подтверждает, что документы не требуются. Все значения, переданные в `documents`, будут заменены на пустые значения   - `false` —  продавец не подтверждает, что документы не требуются  Обязательность документов проверяется при создании и изменении карточки товара. Если для товара требуются документы и указано значение `true`, карточка не пройдёт проверку
 	ExcludeDocuments *bool `json:"excludeDocuments,omitempty"`
 }
@@ -107,6 +109,38 @@ func (o *PostV2GetCardsListResponse200CardsInnerDocuments) SetOverallVerdict(v P
 	o.OverallVerdict = &v
 }
 
+// GetIssues returns the Issues field value if set, zero value otherwise.
+func (o *PostV2GetCardsListResponse200CardsInnerDocuments) GetIssues() []PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner {
+	if o == nil || IsNil(o.Issues) {
+		var ret []PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner
+		return ret
+	}
+	return o.Issues
+}
+
+// GetIssuesOk returns a tuple with the Issues field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PostV2GetCardsListResponse200CardsInnerDocuments) GetIssuesOk() ([]PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner, bool) {
+	if o == nil || IsNil(o.Issues) {
+		return nil, false
+	}
+	return o.Issues, true
+}
+
+// HasIssues returns a boolean if a field has been set.
+func (o *PostV2GetCardsListResponse200CardsInnerDocuments) HasIssues() bool {
+	if o != nil && !IsNil(o.Issues) {
+		return true
+	}
+
+	return false
+}
+
+// SetIssues gets a reference to the given []PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner and assigns it to the Issues field.
+func (o *PostV2GetCardsListResponse200CardsInnerDocuments) SetIssues(v []PostV2GetCardsListResponse200CardsInnerDocumentsIssuesInner) {
+	o.Issues = v
+}
+
 // GetExcludeDocuments returns the ExcludeDocuments field value if set, zero value otherwise.
 func (o *PostV2GetCardsListResponse200CardsInnerDocuments) GetExcludeDocuments() bool {
 	if o == nil || IsNil(o.ExcludeDocuments) {
@@ -154,6 +188,9 @@ func (o PostV2GetCardsListResponse200CardsInnerDocuments) ToMap() (map[string]in
 	}
 	if !IsNil(o.OverallVerdict) {
 		toSerialize["overallVerdict"] = o.OverallVerdict
+	}
+	if !IsNil(o.Issues) {
+		toSerialize["issues"] = o.Issues
 	}
 	if !IsNil(o.ExcludeDocuments) {
 		toSerialize["excludeDocuments"] = o.ExcludeDocuments

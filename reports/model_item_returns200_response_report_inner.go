@@ -41,7 +41,7 @@ type ItemReturns200ResponseReportInner struct {
 	OrderId *int64 `json:"orderId,omitempty"`
 	// Дата и время готовности возврата к выдаче
 	ReadyToReturnDt NullableString `json:"readyToReturnDt,omitempty"`
-	// Причина возврата.  Поле возвращается только при `\"returnType\":\"Возврат неопознанного товара\"`
+	// Причина возврата. Поле возвращается только при `\"returnType\":\"Возврат неопознанного товара\"`
 	ReturnReason *string `json:"returnReason,omitempty"`
 	// Тип возврата
 	ReturnType *string `json:"returnType,omitempty"`

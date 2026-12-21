@@ -20,7 +20,7 @@ var _ MappedNullable = &MediaErrors{}
 // MediaErrors struct for MediaErrors
 type MediaErrors struct {
 	// Дополнительные ошибки
-	AdditionalErrors map[string]interface{} `json:"additionalErrors,omitempty"`
+	AdditionalErrors NullableString `json:"additionalErrors,omitempty"`
 	// Данные ошибки
 	Data map[string]interface{} `json:"data,omitempty"`
 	// Флаг ошибки
@@ -47,36 +47,46 @@ func NewMediaErrorsWithDefaults() *MediaErrors {
 }
 
 // GetAdditionalErrors returns the AdditionalErrors field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MediaErrors) GetAdditionalErrors() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
+func (o *MediaErrors) GetAdditionalErrors() string {
+	if o == nil || IsNil(o.AdditionalErrors.Get()) {
+		var ret string
 		return ret
 	}
-	return o.AdditionalErrors
+	return *o.AdditionalErrors.Get()
 }
 
 // GetAdditionalErrorsOk returns a tuple with the AdditionalErrors field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MediaErrors) GetAdditionalErrorsOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.AdditionalErrors) {
-		return map[string]interface{}{}, false
+func (o *MediaErrors) GetAdditionalErrorsOk() (*string, bool) {
+	if o == nil {
+		return nil, false
 	}
-	return o.AdditionalErrors, true
+	return o.AdditionalErrors.Get(), o.AdditionalErrors.IsSet()
 }
 
 // HasAdditionalErrors returns a boolean if a field has been set.
 func (o *MediaErrors) HasAdditionalErrors() bool {
-	if o != nil && !IsNil(o.AdditionalErrors) {
+	if o != nil && o.AdditionalErrors.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAdditionalErrors gets a reference to the given map[string]interface{} and assigns it to the AdditionalErrors field.
-func (o *MediaErrors) SetAdditionalErrors(v map[string]interface{}) {
-	o.AdditionalErrors = v
+// SetAdditionalErrors gets a reference to the given NullableString and assigns it to the AdditionalErrors field.
+func (o *MediaErrors) SetAdditionalErrors(v string) {
+	o.AdditionalErrors.Set(&v)
+}
+
+// SetAdditionalErrorsNil sets the value for AdditionalErrors to be an explicit nil
+func (o *MediaErrors) SetAdditionalErrorsNil() {
+	o.AdditionalErrors.Set(nil)
+}
+
+// UnsetAdditionalErrors ensures that no value is present for AdditionalErrors, not even an explicit nil
+func (o *MediaErrors) UnsetAdditionalErrors() {
+	o.AdditionalErrors.Unset()
 }
 
 // GetData returns the Data field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -186,8 +196,8 @@ func (o MediaErrors) MarshalJSON() ([]byte, error) {
 
 func (o MediaErrors) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.AdditionalErrors != nil {
-		toSerialize["additionalErrors"] = o.AdditionalErrors
+	if o.AdditionalErrors.IsSet() {
+		toSerialize["additionalErrors"] = o.AdditionalErrors.Get()
 	}
 	if o.Data != nil {
 		toSerialize["data"] = o.Data
