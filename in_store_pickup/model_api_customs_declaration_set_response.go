@@ -19,8 +19,8 @@ var _ MappedNullable = &ApiCustomsDeclarationSetResponse{}
 
 // ApiCustomsDeclarationSetResponse struct for ApiCustomsDeclarationSetResponse
 type ApiCustomsDeclarationSetResponse struct {
-	// Уникальный ID запроса
-	RequestId interface{}                              `json:"requestId,omitempty"`
+	// ID запроса
+	RequestId *string                                  `json:"requestId,omitempty"`
 	Results   []ApiStatusSetCustomsDeclarationResponse `json:"results,omitempty"`
 }
 
@@ -41,23 +41,22 @@ func NewApiCustomsDeclarationSetResponseWithDefaults() *ApiCustomsDeclarationSet
 	return &this
 }
 
-// GetRequestId returns the RequestId field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ApiCustomsDeclarationSetResponse) GetRequestId() interface{} {
-	if o == nil {
-		var ret interface{}
+// GetRequestId returns the RequestId field value if set, zero value otherwise.
+func (o *ApiCustomsDeclarationSetResponse) GetRequestId() string {
+	if o == nil || IsNil(o.RequestId) {
+		var ret string
 		return ret
 	}
-	return o.RequestId
+	return *o.RequestId
 }
 
 // GetRequestIdOk returns a tuple with the RequestId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ApiCustomsDeclarationSetResponse) GetRequestIdOk() (*interface{}, bool) {
+func (o *ApiCustomsDeclarationSetResponse) GetRequestIdOk() (*string, bool) {
 	if o == nil || IsNil(o.RequestId) {
 		return nil, false
 	}
-	return &o.RequestId, true
+	return o.RequestId, true
 }
 
 // HasRequestId returns a boolean if a field has been set.
@@ -69,9 +68,9 @@ func (o *ApiCustomsDeclarationSetResponse) HasRequestId() bool {
 	return false
 }
 
-// SetRequestId gets a reference to the given interface{} and assigns it to the RequestId field.
-func (o *ApiCustomsDeclarationSetResponse) SetRequestId(v interface{}) {
-	o.RequestId = v
+// SetRequestId gets a reference to the given string and assigns it to the RequestId field.
+func (o *ApiCustomsDeclarationSetResponse) SetRequestId(v string) {
+	o.RequestId = &v
 }
 
 // GetResults returns the Results field value if set, zero value otherwise.
@@ -116,7 +115,7 @@ func (o ApiCustomsDeclarationSetResponse) MarshalJSON() ([]byte, error) {
 
 func (o ApiCustomsDeclarationSetResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.RequestId != nil {
+	if !IsNil(o.RequestId) {
 		toSerialize["requestId"] = o.RequestId
 	}
 	if !IsNil(o.Results) {

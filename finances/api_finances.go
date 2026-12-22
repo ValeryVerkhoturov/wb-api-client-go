@@ -427,7 +427,7 @@ func (a *FinancesAPIService) GetV1AccountBalanceExecute(r ApiGetV1AccountBalance
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1AccountBalance403Response
+			var v GetV1AccountBalance401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -593,7 +593,7 @@ func (a *FinancesAPIService) GetV1DocumentsCategoriesExecute(r ApiGetV1Documents
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1AccountBalance403Response
+			var v GetV1AccountBalance401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -746,7 +746,7 @@ func (a *FinancesAPIService) GetV1DocumentsDownloadExecute(r ApiGetV1DocumentsDo
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GetV1DocumentsList400Response
+			var v GetV1DocumentsDownload400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -779,7 +779,7 @@ func (a *FinancesAPIService) GetV1DocumentsDownloadExecute(r ApiGetV1DocumentsDo
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1AccountBalance403Response
+			var v GetV1AccountBalance401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1048,7 +1048,7 @@ func (a *FinancesAPIService) GetV1DocumentsListExecute(r ApiGetV1DocumentsListRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1AccountBalance403Response
+			var v GetV1AccountBalance401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1192,7 +1192,7 @@ func (a *FinancesAPIService) PostV1AcquiringDetailedExecute(r ApiPostV1Acquiring
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v PostV1AcquiringList400Response
+			var v PostV1SalesReportsList400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1373,7 +1373,7 @@ func (a *FinancesAPIService) PostV1AcquiringDetailedReportIdExecute(r ApiPostV1A
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v PostV1AcquiringList400Response
+			var v PostV1SalesReportsList400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1417,7 +1417,7 @@ func (a *FinancesAPIService) PostV1AcquiringDetailedReportIdExecute(r ApiPostV1A
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v PostV1AcquiringDetailedReportId404Response
+			var v PostV1SalesReportsList400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1561,7 +1561,7 @@ func (a *FinancesAPIService) PostV1AcquiringListExecute(r ApiPostV1AcquiringList
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v PostV1AcquiringList400Response
+			var v PostV1SalesReportsList400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1722,7 +1722,7 @@ func (a *FinancesAPIService) PostV1DocumentsDownloadAllExecute(r ApiPostV1Docume
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GetV1DocumentsList400Response
+			var v GetV1DocumentsDownload400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1755,7 +1755,7 @@ func (a *FinancesAPIService) PostV1DocumentsDownloadAllExecute(r ApiPostV1Docume
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1AccountBalance403Response
+			var v GetV1AccountBalance401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1934,7 +1934,7 @@ func (a *FinancesAPIService) PostV1SalesReportsDetailedExecute(r ApiPostV1SalesR
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1AccountBalance403Response
+			var v GetV1AccountBalance401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2128,7 +2128,7 @@ func (a *FinancesAPIService) PostV1SalesReportsDetailedReportIdExecute(r ApiPost
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v PostV1SalesReportsDetailedReportId404Response
+			var v PostV1SalesReportsList400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

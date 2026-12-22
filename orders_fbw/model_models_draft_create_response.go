@@ -19,7 +19,7 @@ var _ MappedNullable = &ModelsDraftCreateResponse{}
 
 // ModelsDraftCreateResponse struct for ModelsDraftCreateResponse
 type ModelsDraftCreateResponse struct {
-	// ID черновика
+	// ID черновика поставки
 	DraftId *string `json:"draftId,omitempty"`
 }
 

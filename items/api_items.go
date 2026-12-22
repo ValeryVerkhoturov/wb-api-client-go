@@ -1765,7 +1765,7 @@ type ItemsAPI interface {
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
-		| 1 мин | 3 запроса | 20 сек | 2 запроса |
+		| 1 мин | 300 запросов | 200 мс | 20 запросов |
 		Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 		---
@@ -1853,7 +1853,7 @@ type ItemsAPI interface {
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
-		| 1 мин | 3 запроса | 20 сек | 2 запроса |
+		| 1 мин | 300 запросов | 200 мс | 20 запросов |
 		Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 		---
@@ -2563,7 +2563,7 @@ func (a *ItemsAPIService) GetV1BrandsExecute(r ApiGetV1BrandsRequest) (*BrandsRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV2ObjectAll403Response
+			var v GetV2ObjectParentAll401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -5667,7 +5667,7 @@ func (a *ItemsAPIService) GetV2ObjectAllExecute(r ApiGetV2ObjectAllRequest) (*Ge
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV2ObjectAll403Response
+			var v GetV2ObjectParentAll401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -9121,7 +9121,7 @@ func (a *ItemsAPIService) PostV2CardsUploadExecute(r ApiPostV2CardsUploadRequest
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV2ObjectAll403Response
+			var v GetV2ObjectParentAll401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -9324,7 +9324,7 @@ func (a *ItemsAPIService) PostV2CardsUploadAddExecute(r ApiPostV2CardsUploadAddR
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV2ObjectAll403Response
+			var v GetV2ObjectParentAll401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -11432,7 +11432,7 @@ PostV3StocksWarehouseId Получить остатки товаров
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
-| 1 мин | 3 запроса | 20 сек | 2 запроса |
+| 1 мин | 300 запросов | 200 мс | 20 запросов |
 Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 ---
@@ -12001,7 +12001,7 @@ PutV3StocksWarehouseId Обновить остатки товаров
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
-| 1 мин | 3 запроса | 20 сек | 2 запроса |
+| 1 мин | 300 запросов | 200 мс | 20 запросов |
 Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 ---

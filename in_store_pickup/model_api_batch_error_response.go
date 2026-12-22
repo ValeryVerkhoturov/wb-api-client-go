@@ -19,7 +19,7 @@ var _ MappedNullable = &ApiBatchErrorResponse{}
 
 // ApiBatchErrorResponse struct for ApiBatchErrorResponse
 type ApiBatchErrorResponse struct {
-	// Код ошибки:   - `404`   - `409`   - `400`
+	// Внутренний код ошибки
 	Code *int64 `json:"code,omitempty"`
 	// - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `\"isB2b\":true` - `InvalidOriginCountryCode` — некорректный код страны происхождения товара
 	Detail *string `json:"detail,omitempty"`

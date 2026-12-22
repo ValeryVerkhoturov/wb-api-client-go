@@ -1306,7 +1306,7 @@ func (a *OrdersFbwAPIService) GetV1SuppliesIdExecute(r ApiGetV1SuppliesIdRequest
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1524,7 +1524,7 @@ func (a *OrdersFbwAPIService) GetV1SuppliesIdGoodsExecute(r ApiGetV1SuppliesIdGo
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1692,7 +1692,7 @@ func (a *OrdersFbwAPIService) GetV1SuppliesIdPackageExecute(r ApiGetV1SuppliesId
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2035,7 +2035,7 @@ func (a *OrdersFbwAPIService) GetV1TransitTariffsExecute(r ApiGetV1TransitTariff
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2188,7 +2188,7 @@ func (a *OrdersFbwAPIService) GetV1WarehousesExecute(r ApiGetV1WarehousesRequest
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2376,7 +2376,7 @@ func (a *OrdersFbwAPIService) PostV1AcceptanceOptionsExecute(r ApiPostV1Acceptan
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2926,7 +2926,7 @@ func (a *OrdersFbwAPIService) PostV1SuppliesExecute(r ApiPostV1SuppliesRequest) 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1AcceptanceOptions403Response
+			var v PostV1AcceptanceOptions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

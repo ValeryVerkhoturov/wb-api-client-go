@@ -19,7 +19,7 @@ var _ MappedNullable = &PostV3DbwOrdersMetaDeleteResponse200{}
 
 // PostV3DbwOrdersMetaDeleteResponse200 struct for PostV3DbwOrdersMetaDeleteResponse200
 type PostV3DbwOrdersMetaDeleteResponse200 struct {
-	// Уникальный ID запроса. Отображается для ответов с ошибками
+	// ID запроса
 	RequestId *string                              `json:"requestId,omitempty"`
 	Results   []ApiMetaDeleteResponsesResultsInner `json:"results,omitempty"`
 }

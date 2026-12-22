@@ -39,7 +39,7 @@ type PostV2GetCardsTrashResponse200CardsInner struct {
 	Dimensions *PostV2GetCardsListResponse200CardsInnerDimensions   `json:"dimensions,omitempty"`
 	// Характеристики
 	Characteristics []PostV2GetCardsListResponse200CardsInnerCharacteristicsInner `json:"characteristics,omitempty"`
-	// Date and time the item was listed
+	// Дата и время создания
 	CreatedAt *string `json:"createdAt,omitempty"`
 	// Дата и время помещения в корзину
 	TrashedAt *string `json:"trashedAt,omitempty"`

@@ -21,7 +21,7 @@ var _ MappedNullable = &StatsErrorErrorsInner{}
 type StatsErrorErrorsInner struct {
 	// Параметр, где произошла ошибка
 	Location *string `json:"location,omitempty"`
-	// Текст ошибки
+	// Описание ошибки
 	Message *string `json:"message,omitempty"`
 	// Значение параметра, где произошла ошибка
 	Value interface{} `json:"value,omitempty"`

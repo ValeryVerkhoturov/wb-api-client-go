@@ -2237,7 +2237,7 @@ func (a *OrdersFbsAPIService) GetV3FbsOrdersArchiveExecute(r ApiGetV3FbsOrdersAr
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GetV3PassesOffices401Response
+			var v GetV3FbsOrdersArchive401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2270,7 +2270,7 @@ func (a *OrdersFbsAPIService) GetV3FbsOrdersArchiveExecute(r ApiGetV3FbsOrdersAr
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
-			var v GetV3PassesOffices401Response
+			var v GetV3FbsOrdersArchive401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2798,7 +2798,7 @@ func (a *OrdersFbsAPIService) GetV3FbsSuppliesSupplyIdShippingPointsExecute(r Ap
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GetV3PassesOffices401Response
+			var v GetV3FbsOrdersArchive401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2809,7 +2809,7 @@ func (a *OrdersFbsAPIService) GetV3FbsSuppliesSupplyIdShippingPointsExecute(r Ap
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV3FbsSuppliesSupplyIdShippingPoints403Response
+			var v GetV3FbsOrdersArchive401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2842,7 +2842,7 @@ func (a *OrdersFbsAPIService) GetV3FbsSuppliesSupplyIdShippingPointsExecute(r Ap
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
-			var v GetV3PassesOffices401Response
+			var v GetV3FbsOrdersArchive401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

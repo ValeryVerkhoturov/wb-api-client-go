@@ -23,7 +23,7 @@ type SetRecomResErrorsInner struct {
 	MainNm *string `json:"mainNm,omitempty"`
 	// Значение параметра `recomNm`
 	RecomNm *string `json:"recomNm,omitempty"`
-	// Сообщение об ошибке
+	// Описание ошибки
 	Message *string `json:"message,omitempty"`
 }
 

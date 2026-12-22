@@ -19,7 +19,7 @@ var _ MappedNullable = &PostV3DbsOrdersStatusReceiveResponse200ResultsInnerError
 
 // PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner struct for PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner
 type PostV3DbsOrdersStatusReceiveResponse200ResultsInnerErrorsInner struct {
-	// Код ошибки
+	// Внутренний код ошибки
 	Code *int64 `json:"code,omitempty"`
 	// - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `SGTINIsNotFilled` — обязательный [код маркировки](./dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin) не указан
 	Detail *string `json:"detail,omitempty"`

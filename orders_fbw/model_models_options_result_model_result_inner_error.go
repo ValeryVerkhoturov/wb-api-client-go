@@ -19,9 +19,9 @@ var _ MappedNullable = &ModelsOptionsResultModelResultInnerError{}
 
 // ModelsOptionsResultModelResultInnerError Данные ошибки. При наличии
 type ModelsOptionsResultModelResultInnerError struct {
-	// ID ошибки
+	// Заголовок ошибки
 	Title *string `json:"title,omitempty"`
-	// Описание ошибки
+	// Детали ошибки
 	Detail *string `json:"detail,omitempty"`
 }
 

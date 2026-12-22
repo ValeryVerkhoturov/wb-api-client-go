@@ -22,7 +22,7 @@ type BrandsResponse struct {
 	Brands []BrandsResponseBrandsInner `json:"brands,omitempty"`
 	// Параметр пагинации. Укажите это значение в запросе, чтобы получить следующий пакет данных. Если поле отсутствует, вы получили все данные
 	Next *int64 `json:"next,omitempty"`
-	// Общее количество брендов предмета
+	// Количество элементов в ответе
 	Total *int64 `json:"total,omitempty"`
 }
 

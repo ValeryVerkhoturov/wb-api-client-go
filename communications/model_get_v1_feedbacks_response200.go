@@ -20,7 +20,7 @@ var _ MappedNullable = &GetV1FeedbacksResponse200{}
 // GetV1FeedbacksResponse200 struct for GetV1FeedbacksResponse200
 type GetV1FeedbacksResponse200 struct {
 	Data *GetV1FeedbacksResponse200Data `json:"data,omitempty"`
-	// Есть ли ошибка
+	// Флаг ошибки
 	Error *bool `json:"error,omitempty"`
 	// Описание ошибки
 	ErrorText *string `json:"errorText,omitempty"`

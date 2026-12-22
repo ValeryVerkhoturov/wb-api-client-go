@@ -25,7 +25,7 @@ type ErrorResponse struct {
 	Detail *string `json:"detail,omitempty"`
 	// ID запроса
 	RequestId *string `json:"requestId,omitempty"`
-	// Название внутреннего сервиса
+	// ID внутреннего сервиса WB
 	Origin *string `json:"origin,omitempty"`
 	// HTTP статус-код
 	Status *float32 `json:"status,omitempty"`

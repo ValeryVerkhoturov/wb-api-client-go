@@ -19,10 +19,12 @@ var _ MappedNullable = &TableDispatchOfficeItemOfficesInner{}
 
 // TableDispatchOfficeItemOfficesInner struct for TableDispatchOfficeItemOfficesInner
 type TableDispatchOfficeItemOfficesInner struct {
-	// [ID склада](https://dev.wildberries.ru/release-notes?id=605)
+	// [ID склада](https://dev.wildberries.ru/release-notes?id=628)
 	OfficeID *int64 `json:"officeID,omitempty"`
-	// [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+	// [Название склада](https://dev.wildberries.ru/release-notes?id=628)
 	OfficeName *string `json:"officeName,omitempty"`
+	// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+	CargoType *string `json:"cargoType,omitempty"`
 	// Метрики по складу
 	Metrics *TableDispatchOfficeMetrics `json:"metrics,omitempty"`
 }
@@ -108,6 +110,38 @@ func (o *TableDispatchOfficeItemOfficesInner) SetOfficeName(v string) {
 	o.OfficeName = &v
 }
 
+// GetCargoType returns the CargoType field value if set, zero value otherwise.
+func (o *TableDispatchOfficeItemOfficesInner) GetCargoType() string {
+	if o == nil || IsNil(o.CargoType) {
+		var ret string
+		return ret
+	}
+	return *o.CargoType
+}
+
+// GetCargoTypeOk returns a tuple with the CargoType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TableDispatchOfficeItemOfficesInner) GetCargoTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.CargoType) {
+		return nil, false
+	}
+	return o.CargoType, true
+}
+
+// HasCargoType returns a boolean if a field has been set.
+func (o *TableDispatchOfficeItemOfficesInner) HasCargoType() bool {
+	if o != nil && !IsNil(o.CargoType) {
+		return true
+	}
+
+	return false
+}
+
+// SetCargoType gets a reference to the given string and assigns it to the CargoType field.
+func (o *TableDispatchOfficeItemOfficesInner) SetCargoType(v string) {
+	o.CargoType = &v
+}
+
 // GetMetrics returns the Metrics field value if set, zero value otherwise.
 func (o *TableDispatchOfficeItemOfficesInner) GetMetrics() TableDispatchOfficeMetrics {
 	if o == nil || IsNil(o.Metrics) {
@@ -155,6 +189,9 @@ func (o TableDispatchOfficeItemOfficesInner) ToMap() (map[string]interface{}, er
 	}
 	if !IsNil(o.OfficeName) {
 		toSerialize["officeName"] = o.OfficeName
+	}
+	if !IsNil(o.CargoType) {
+		toSerialize["cargoType"] = o.CargoType
 	}
 	if !IsNil(o.Metrics) {
 		toSerialize["metrics"] = o.Metrics

@@ -35,8 +35,8 @@ type GetV1FeedbackResponse200Data struct {
 	CreatedDate *string                                    `json:"createdDate,omitempty"`
 	Answer      NullableGetV1FeedbackResponse200DataAnswer `json:"answer,omitempty"`
 	// Статус отзыва:   - `none` - не обработан (новый)   - `wbRu` - обработан
-	State          *string                                     `json:"state,omitempty"`
-	ProductDetails *GetV1FeedbackResponse200DataProductDetails `json:"productDetails,omitempty"`
+	State          *string                                                    `json:"state,omitempty"`
+	ProductDetails *GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails `json:"productDetails,omitempty"`
 	// Массив структур фотографий
 	PhotoLinks []GetV1FeedbacksResponse200DataFeedbacksInnerPhotoLinksInner `json:"photoLinks,omitempty"`
 	// Имя автора отзыва
@@ -393,9 +393,9 @@ func (o *GetV1FeedbackResponse200Data) SetState(v string) {
 }
 
 // GetProductDetails returns the ProductDetails field value if set, zero value otherwise.
-func (o *GetV1FeedbackResponse200Data) GetProductDetails() GetV1FeedbackResponse200DataProductDetails {
+func (o *GetV1FeedbackResponse200Data) GetProductDetails() GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails {
 	if o == nil || IsNil(o.ProductDetails) {
-		var ret GetV1FeedbackResponse200DataProductDetails
+		var ret GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails
 		return ret
 	}
 	return *o.ProductDetails
@@ -403,7 +403,7 @@ func (o *GetV1FeedbackResponse200Data) GetProductDetails() GetV1FeedbackResponse
 
 // GetProductDetailsOk returns a tuple with the ProductDetails field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetV1FeedbackResponse200Data) GetProductDetailsOk() (*GetV1FeedbackResponse200DataProductDetails, bool) {
+func (o *GetV1FeedbackResponse200Data) GetProductDetailsOk() (*GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails, bool) {
 	if o == nil || IsNil(o.ProductDetails) {
 		return nil, false
 	}
@@ -419,8 +419,8 @@ func (o *GetV1FeedbackResponse200Data) HasProductDetails() bool {
 	return false
 }
 
-// SetProductDetails gets a reference to the given GetV1FeedbackResponse200DataProductDetails and assigns it to the ProductDetails field.
-func (o *GetV1FeedbackResponse200Data) SetProductDetails(v GetV1FeedbackResponse200DataProductDetails) {
+// SetProductDetails gets a reference to the given GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails and assigns it to the ProductDetails field.
+func (o *GetV1FeedbackResponse200Data) SetProductDetails(v GetV1FeedbacksResponse200DataFeedbacksInnerProductDetails) {
 	o.ProductDetails = &v
 }
 

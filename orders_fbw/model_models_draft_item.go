@@ -19,13 +19,13 @@ var _ MappedNullable = &ModelsDraftItem{}
 
 // ModelsDraftItem struct for ModelsDraftItem
 type ModelsDraftItem struct {
-	// ID черновика
+	// ID черновика поставки
 	DraftId *string `json:"draftId,omitempty"`
 	// Телефон пользователя, создавшего черновик
 	Phone *string `json:"phone,omitempty"`
-	// Дата и время создания черновика
+	// Дата и время создания
 	CreatedAt *string `json:"createdAt,omitempty"`
-	// Дата и время последнего обновления черновика
+	// Дата и время обновления
 	UpdatedAt *string `json:"updatedAt,omitempty"`
 	// Количество баркодов
 	SkuQuantity *int64 `json:"skuQuantity,omitempty"`

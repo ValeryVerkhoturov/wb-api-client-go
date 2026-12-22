@@ -23,7 +23,7 @@ type V3ArchiveOrder struct {
 	CargoType *string `json:"cargoType,omitempty"`
 	// Код цвета для колеруемых товаров
 	ColorCode NullableString `json:"colorCode,omitempty"`
-	// Дата создания заказа
+	// Дата и время создания
 	CreatedAt   *string                           `json:"createdAt,omitempty"`
 	CrossBorder NullableV3ArchiveOrderCrossBorder `json:"crossBorder,omitempty"`
 	// Тип сборочного задания:   - `local` — внутренняя поставка   - `crossBorder` — трансграничная поставка

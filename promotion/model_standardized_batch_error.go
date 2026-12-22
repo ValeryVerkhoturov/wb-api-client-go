@@ -23,7 +23,7 @@ type StandardizedBatchError struct {
 	Detail *string `json:"detail,omitempty"`
 	// ID внутреннего сервиса WB
 	Origin *string `json:"origin,omitempty"`
-	// Уникальный ID запроса
+	// ID запроса
 	RequestId *string `json:"request_id,omitempty"`
 	// HTTP статус-код
 	Status *int64 `json:"status,omitempty"`

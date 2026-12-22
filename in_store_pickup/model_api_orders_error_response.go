@@ -19,9 +19,9 @@ var _ MappedNullable = &ApiOrdersErrorResponse{}
 
 // ApiOrdersErrorResponse struct for ApiOrdersErrorResponse
 type ApiOrdersErrorResponse struct {
-	// Код ошибки
+	// Внутренний код ошибки
 	Code *int64 `json:"code,omitempty"`
-	// - `NotFound` — сборочное задание не найдено
+	// Детали ошибки
 	Detail *string `json:"detail,omitempty"`
 }
 

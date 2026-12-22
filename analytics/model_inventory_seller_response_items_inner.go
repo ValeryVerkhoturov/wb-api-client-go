@@ -29,6 +29,10 @@ type InventorySellerResponseItemsInner struct {
 	WarehouseName *string `json:"warehouseName,omitempty"`
 	// Регион отгрузки
 	RegionName *string `json:"regionName,omitempty"`
+	// Страна отгрузки
+	CountryName *string `json:"countryName,omitempty"`
+	// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+	CargoType *string `json:"cargoType,omitempty"`
 	// Количество товара на складе, доступное покупателям для добавления в корзину
 	Quantity *int64 `json:"quantity,omitempty"`
 }
@@ -210,6 +214,70 @@ func (o *InventorySellerResponseItemsInner) SetRegionName(v string) {
 	o.RegionName = &v
 }
 
+// GetCountryName returns the CountryName field value if set, zero value otherwise.
+func (o *InventorySellerResponseItemsInner) GetCountryName() string {
+	if o == nil || IsNil(o.CountryName) {
+		var ret string
+		return ret
+	}
+	return *o.CountryName
+}
+
+// GetCountryNameOk returns a tuple with the CountryName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InventorySellerResponseItemsInner) GetCountryNameOk() (*string, bool) {
+	if o == nil || IsNil(o.CountryName) {
+		return nil, false
+	}
+	return o.CountryName, true
+}
+
+// HasCountryName returns a boolean if a field has been set.
+func (o *InventorySellerResponseItemsInner) HasCountryName() bool {
+	if o != nil && !IsNil(o.CountryName) {
+		return true
+	}
+
+	return false
+}
+
+// SetCountryName gets a reference to the given string and assigns it to the CountryName field.
+func (o *InventorySellerResponseItemsInner) SetCountryName(v string) {
+	o.CountryName = &v
+}
+
+// GetCargoType returns the CargoType field value if set, zero value otherwise.
+func (o *InventorySellerResponseItemsInner) GetCargoType() string {
+	if o == nil || IsNil(o.CargoType) {
+		var ret string
+		return ret
+	}
+	return *o.CargoType
+}
+
+// GetCargoTypeOk returns a tuple with the CargoType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InventorySellerResponseItemsInner) GetCargoTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.CargoType) {
+		return nil, false
+	}
+	return o.CargoType, true
+}
+
+// HasCargoType returns a boolean if a field has been set.
+func (o *InventorySellerResponseItemsInner) HasCargoType() bool {
+	if o != nil && !IsNil(o.CargoType) {
+		return true
+	}
+
+	return false
+}
+
+// SetCargoType gets a reference to the given string and assigns it to the CargoType field.
+func (o *InventorySellerResponseItemsInner) SetCargoType(v string) {
+	o.CargoType = &v
+}
+
 // GetQuantity returns the Quantity field value if set, zero value otherwise.
 func (o *InventorySellerResponseItemsInner) GetQuantity() int64 {
 	if o == nil || IsNil(o.Quantity) {
@@ -266,6 +334,12 @@ func (o InventorySellerResponseItemsInner) ToMap() (map[string]interface{}, erro
 	}
 	if !IsNil(o.RegionName) {
 		toSerialize["regionName"] = o.RegionName
+	}
+	if !IsNil(o.CountryName) {
+		toSerialize["countryName"] = o.CountryName
+	}
+	if !IsNil(o.CargoType) {
+		toSerialize["cargoType"] = o.CargoType
 	}
 	if !IsNil(o.Quantity) {
 		toSerialize["quantity"] = o.Quantity

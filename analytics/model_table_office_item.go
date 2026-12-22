@@ -19,12 +19,16 @@ var _ MappedNullable = &TableOfficeItem{}
 
 // TableOfficeItem Данные по складу
 type TableOfficeItem struct {
-	// [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+	// [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
 	RegionName *string `json:"regionName,omitempty"`
-	// [ID склада](https://dev.wildberries.ru/release-notes?id=605)
+	// Страна отгрузки
+	CountryName *string `json:"countryName,omitempty"`
+	// [ID склада](https://dev.wildberries.ru/release-notes?id=628)
 	OfficeID *int64 `json:"officeID,omitempty"`
-	// [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+	// [Название склада](https://dev.wildberries.ru/release-notes?id=628)
 	OfficeName *string `json:"officeName,omitempty"`
+	// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+	CargoType *string `json:"cargoType,omitempty"`
 	// Метрики склада
 	Metrics *TableCommonMetrics `json:"metrics,omitempty"`
 }
@@ -76,6 +80,38 @@ func (o *TableOfficeItem) HasRegionName() bool {
 // SetRegionName gets a reference to the given string and assigns it to the RegionName field.
 func (o *TableOfficeItem) SetRegionName(v string) {
 	o.RegionName = &v
+}
+
+// GetCountryName returns the CountryName field value if set, zero value otherwise.
+func (o *TableOfficeItem) GetCountryName() string {
+	if o == nil || IsNil(o.CountryName) {
+		var ret string
+		return ret
+	}
+	return *o.CountryName
+}
+
+// GetCountryNameOk returns a tuple with the CountryName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TableOfficeItem) GetCountryNameOk() (*string, bool) {
+	if o == nil || IsNil(o.CountryName) {
+		return nil, false
+	}
+	return o.CountryName, true
+}
+
+// HasCountryName returns a boolean if a field has been set.
+func (o *TableOfficeItem) HasCountryName() bool {
+	if o != nil && !IsNil(o.CountryName) {
+		return true
+	}
+
+	return false
+}
+
+// SetCountryName gets a reference to the given string and assigns it to the CountryName field.
+func (o *TableOfficeItem) SetCountryName(v string) {
+	o.CountryName = &v
 }
 
 // GetOfficeID returns the OfficeID field value if set, zero value otherwise.
@@ -142,6 +178,38 @@ func (o *TableOfficeItem) SetOfficeName(v string) {
 	o.OfficeName = &v
 }
 
+// GetCargoType returns the CargoType field value if set, zero value otherwise.
+func (o *TableOfficeItem) GetCargoType() string {
+	if o == nil || IsNil(o.CargoType) {
+		var ret string
+		return ret
+	}
+	return *o.CargoType
+}
+
+// GetCargoTypeOk returns a tuple with the CargoType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TableOfficeItem) GetCargoTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.CargoType) {
+		return nil, false
+	}
+	return o.CargoType, true
+}
+
+// HasCargoType returns a boolean if a field has been set.
+func (o *TableOfficeItem) HasCargoType() bool {
+	if o != nil && !IsNil(o.CargoType) {
+		return true
+	}
+
+	return false
+}
+
+// SetCargoType gets a reference to the given string and assigns it to the CargoType field.
+func (o *TableOfficeItem) SetCargoType(v string) {
+	o.CargoType = &v
+}
+
 // GetMetrics returns the Metrics field value if set, zero value otherwise.
 func (o *TableOfficeItem) GetMetrics() TableCommonMetrics {
 	if o == nil || IsNil(o.Metrics) {
@@ -187,11 +255,17 @@ func (o TableOfficeItem) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RegionName) {
 		toSerialize["regionName"] = o.RegionName
 	}
+	if !IsNil(o.CountryName) {
+		toSerialize["countryName"] = o.CountryName
+	}
 	if !IsNil(o.OfficeID) {
 		toSerialize["officeID"] = o.OfficeID
 	}
 	if !IsNil(o.OfficeName) {
 		toSerialize["officeName"] = o.OfficeName
+	}
+	if !IsNil(o.CargoType) {
+		toSerialize["cargoType"] = o.CargoType
 	}
 	if !IsNil(o.Metrics) {
 		toSerialize["metrics"] = o.Metrics

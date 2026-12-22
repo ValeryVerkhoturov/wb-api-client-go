@@ -19,7 +19,7 @@ var _ MappedNullable = &ApiMetaDetailsResponseResultsInnerErrorsInner{}
 
 // ApiMetaDetailsResponseResultsInnerErrorsInner struct for ApiMetaDetailsResponseResultsInnerErrorsInner
 type ApiMetaDetailsResponseResultsInnerErrorsInner struct {
-	// Код ошибки
+	// Внутренний код ошибки
 	Code *int64 `json:"code,omitempty"`
 	// - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `MetaValidationFail` — идентификаторы маркировки не прошли проверку
 	Detail *string `json:"detail,omitempty"`

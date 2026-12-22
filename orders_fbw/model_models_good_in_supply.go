@@ -25,7 +25,7 @@ type ModelsGoodInSupply struct {
 	VendorCode *string `json:"vendorCode,omitempty"`
 	// Артикул WB
 	NmID *int64 `json:"nmID,omitempty"`
-	// Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не нужен   - `true` — нужен
+	// Требуется ли код маркировки [Честного знака](https://честныйзнак.рф/) для этого товара:   - `false` — не требуется   - `true` — требуется
 	NeedKiz *bool `json:"needKiz,omitempty"`
 	// Код ТНВЭД.  Если `\"needKiz\":true`, а `\"tnved\":null`, нужно заполнить характеристику товара \\*\\*ТН ВЭД\\*\\* в [личном кабинете](https://seller.wildberries.ru/new-goods) или по [API](./item-management#tag/listings/operation/postV2CardsUpdate)
 	Tnved NullableString `json:"tnved,omitempty"`

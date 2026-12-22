@@ -21,7 +21,7 @@ var _ MappedNullable = &GetV1FeedbacksCountResponse200{}
 type GetV1FeedbacksCountResponse200 struct {
 	// Количество отзывов
 	Data *int64 `json:"data,omitempty"`
-	// Есть ли ошибка
+	// Флаг ошибки
 	Error *bool `json:"error,omitempty"`
 	// Описание ошибки
 	ErrorText *string `json:"errorText,omitempty"`

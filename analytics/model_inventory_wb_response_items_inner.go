@@ -23,12 +23,16 @@ type InventoryWbResponseItemsInner struct {
 	NmId *int64 `json:"nmId,omitempty"`
 	// ID размера
 	ChrtId *int64 `json:"chrtId,omitempty"`
-	// [ID склада](https://dev.wildberries.ru/release-notes?id=605)
+	// [ID склада](https://dev.wildberries.ru/release-notes?id=628)
 	WarehouseId *int64 `json:"warehouseId,omitempty"`
-	// [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+	// [Название склада](https://dev.wildberries.ru/release-notes?id=628)
 	WarehouseName *string `json:"warehouseName,omitempty"`
-	// [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+	// [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
 	RegionName *string `json:"regionName,omitempty"`
+	// Страна отгрузки
+	CountryName *string `json:"countryName,omitempty"`
+	// Тип товара:   - `XLRG` — сверхгабаритный товар (СГТ)   - `\"\"` — другие товары, кроме СГТ
+	CargoType *string `json:"cargoType,omitempty"`
 	// Количество товара на складе, доступное покупателям для добавления в корзину
 	Quantity *int64 `json:"quantity,omitempty"`
 	// В пути к покупателю
@@ -214,6 +218,70 @@ func (o *InventoryWbResponseItemsInner) SetRegionName(v string) {
 	o.RegionName = &v
 }
 
+// GetCountryName returns the CountryName field value if set, zero value otherwise.
+func (o *InventoryWbResponseItemsInner) GetCountryName() string {
+	if o == nil || IsNil(o.CountryName) {
+		var ret string
+		return ret
+	}
+	return *o.CountryName
+}
+
+// GetCountryNameOk returns a tuple with the CountryName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InventoryWbResponseItemsInner) GetCountryNameOk() (*string, bool) {
+	if o == nil || IsNil(o.CountryName) {
+		return nil, false
+	}
+	return o.CountryName, true
+}
+
+// HasCountryName returns a boolean if a field has been set.
+func (o *InventoryWbResponseItemsInner) HasCountryName() bool {
+	if o != nil && !IsNil(o.CountryName) {
+		return true
+	}
+
+	return false
+}
+
+// SetCountryName gets a reference to the given string and assigns it to the CountryName field.
+func (o *InventoryWbResponseItemsInner) SetCountryName(v string) {
+	o.CountryName = &v
+}
+
+// GetCargoType returns the CargoType field value if set, zero value otherwise.
+func (o *InventoryWbResponseItemsInner) GetCargoType() string {
+	if o == nil || IsNil(o.CargoType) {
+		var ret string
+		return ret
+	}
+	return *o.CargoType
+}
+
+// GetCargoTypeOk returns a tuple with the CargoType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *InventoryWbResponseItemsInner) GetCargoTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.CargoType) {
+		return nil, false
+	}
+	return o.CargoType, true
+}
+
+// HasCargoType returns a boolean if a field has been set.
+func (o *InventoryWbResponseItemsInner) HasCargoType() bool {
+	if o != nil && !IsNil(o.CargoType) {
+		return true
+	}
+
+	return false
+}
+
+// SetCargoType gets a reference to the given string and assigns it to the CargoType field.
+func (o *InventoryWbResponseItemsInner) SetCargoType(v string) {
+	o.CargoType = &v
+}
+
 // GetQuantity returns the Quantity field value if set, zero value otherwise.
 func (o *InventoryWbResponseItemsInner) GetQuantity() int64 {
 	if o == nil || IsNil(o.Quantity) {
@@ -334,6 +402,12 @@ func (o InventoryWbResponseItemsInner) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.RegionName) {
 		toSerialize["regionName"] = o.RegionName
+	}
+	if !IsNil(o.CountryName) {
+		toSerialize["countryName"] = o.CountryName
+	}
+	if !IsNil(o.CargoType) {
+		toSerialize["cargoType"] = o.CargoType
 	}
 	if !IsNil(o.Quantity) {
 		toSerialize["quantity"] = o.Quantity

@@ -20,9 +20,8 @@ var _ MappedNullable = &ModelsSupplyDetails{}
 // ModelsSupplyDetails struct for ModelsSupplyDetails
 type ModelsSupplyDetails struct {
 	// Телефон пользователя, создавшего поставку
-	Phone *string `json:"phone,omitempty"`
-	// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
-	StatusID *int64 `json:"statusID,omitempty"`
+	Phone    *string `json:"phone,omitempty"`
+	StatusID *int64  `json:"statusID,omitempty"`
 	// ID типа виртуальной поставки. Отображается только для поставок с `\"boxTypeID\":0`.   - `0` — Перенос остатков   - `1` — Обезличка   - `4` — QR-поставка   - `5` — Допринято   - `6` — Скан-приёмка
 	VirtualTypeID *int64 `json:"virtualTypeID,omitempty"`
 	// ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф

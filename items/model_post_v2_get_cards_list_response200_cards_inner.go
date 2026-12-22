@@ -58,7 +58,7 @@ type PostV2GetCardsListResponse200CardsInner struct {
 	Tags []PostV2GetCardsListResponse200CardsInnerTagsInner `json:"tags,omitempty"`
 	// Дата и время создания
 	CreatedAt *string `json:"createdAt,omitempty"`
-	// Дата и время изменения
+	// Дата и время обновления
 	UpdatedAt *string `json:"updatedAt,omitempty"`
 }
 

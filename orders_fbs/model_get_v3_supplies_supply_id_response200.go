@@ -27,7 +27,7 @@ type GetV3SuppliesSupplyIdResponse200 struct {
 	IsPickupPointShipmentAllowed *bool `json:"isPickupPointShipmentAllowed,omitempty"`
 	// Флаг закрытия поставки:   - `true` — закрыта   - `false` — открыта
 	Done *bool `json:"done,omitempty"`
-	// Дата создания поставки (RFC3339)
+	// Дата и время создания
 	CreatedAt *string `json:"createdAt,omitempty"`
 	// Дата закрытия поставки (RFC3339)
 	ClosedAt NullableString `json:"closedAt,omitempty"`

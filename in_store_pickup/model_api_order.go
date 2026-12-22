@@ -25,7 +25,7 @@ type ApiOrder struct {
 	CargoType *int64 `json:"cargoType,omitempty"`
 	// ID размера товара в системе WB
 	ChrtId *int64 `json:"chrtId,omitempty"`
-	// Дата и время создания сборочного задания
+	// Дата и время создания
 	CreatedAt *string `json:"createdAt,omitempty"`
 	// Цена в валюте продажи с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
 	Price *int64 `json:"price,omitempty"`

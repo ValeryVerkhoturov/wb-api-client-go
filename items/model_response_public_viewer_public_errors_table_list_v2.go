@@ -25,7 +25,7 @@ type ResponsePublicViewerPublicErrorsTableListV2 struct {
 	// Описание ошибки
 	ErrorText *string `json:"errorText,omitempty"`
 	// Дополнительные ошибки
-	AdditionalErrors map[string]interface{} `json:"additionalErrors,omitempty"`
+	AdditionalErrors interface{} `json:"additionalErrors,omitempty"`
 }
 
 // NewResponsePublicViewerPublicErrorsTableListV2 instantiates a new ResponsePublicViewerPublicErrorsTableListV2 object
@@ -142,9 +142,9 @@ func (o *ResponsePublicViewerPublicErrorsTableListV2) SetErrorText(v string) {
 }
 
 // GetAdditionalErrors returns the AdditionalErrors field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ResponsePublicViewerPublicErrorsTableListV2) GetAdditionalErrors() map[string]interface{} {
+func (o *ResponsePublicViewerPublicErrorsTableListV2) GetAdditionalErrors() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.AdditionalErrors
@@ -153,11 +153,11 @@ func (o *ResponsePublicViewerPublicErrorsTableListV2) GetAdditionalErrors() map[
 // GetAdditionalErrorsOk returns a tuple with the AdditionalErrors field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ResponsePublicViewerPublicErrorsTableListV2) GetAdditionalErrorsOk() (map[string]interface{}, bool) {
+func (o *ResponsePublicViewerPublicErrorsTableListV2) GetAdditionalErrorsOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.AdditionalErrors) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.AdditionalErrors, true
+	return &o.AdditionalErrors, true
 }
 
 // HasAdditionalErrors returns a boolean if a field has been set.
@@ -169,8 +169,8 @@ func (o *ResponsePublicViewerPublicErrorsTableListV2) HasAdditionalErrors() bool
 	return false
 }
 
-// SetAdditionalErrors gets a reference to the given map[string]interface{} and assigns it to the AdditionalErrors field.
-func (o *ResponsePublicViewerPublicErrorsTableListV2) SetAdditionalErrors(v map[string]interface{}) {
+// SetAdditionalErrors gets a reference to the given interface{} and assigns it to the AdditionalErrors field.
+func (o *ResponsePublicViewerPublicErrorsTableListV2) SetAdditionalErrors(v interface{}) {
 	o.AdditionalErrors = v
 }
 

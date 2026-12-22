@@ -19,7 +19,7 @@ var _ MappedNullable = &ApiMetaDeleteResponsesResultsInnerErrorsInner{}
 
 // ApiMetaDeleteResponsesResultsInnerErrorsInner struct for ApiMetaDeleteResponsesResultsInnerErrorsInner
 type ApiMetaDeleteResponsesResultsInnerErrorsInner struct {
-	// Код ошибки:   - `404`   - `409`
+	// Внутренний код ошибки
 	Code *int64 `json:"code,omitempty"`
 	// - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI
 	Detail *string `json:"detail,omitempty"`

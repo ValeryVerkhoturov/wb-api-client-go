@@ -19,11 +19,13 @@ var _ MappedNullable = &TableDispatchOfficeItem{}
 
 // TableDispatchOfficeItem Данные по региону отгрузки
 type TableDispatchOfficeItem struct {
-	// [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+	// [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
 	RegionName *string `json:"regionName,omitempty"`
+	// Страна отгрузки
+	CountryName *string `json:"countryName,omitempty"`
 	// Метрики по региону
 	Metrics *TableDispatchOfficeMetrics `json:"metrics,omitempty"`
-	// [Данные по складам](https://dev.wildberries.ru/release-notes?id=605)
+	// [Данные по складам](https://dev.wildberries.ru/release-notes?id=628)
 	Offices []TableDispatchOfficeItemOfficesInner `json:"offices,omitempty"`
 }
 
@@ -74,6 +76,38 @@ func (o *TableDispatchOfficeItem) HasRegionName() bool {
 // SetRegionName gets a reference to the given string and assigns it to the RegionName field.
 func (o *TableDispatchOfficeItem) SetRegionName(v string) {
 	o.RegionName = &v
+}
+
+// GetCountryName returns the CountryName field value if set, zero value otherwise.
+func (o *TableDispatchOfficeItem) GetCountryName() string {
+	if o == nil || IsNil(o.CountryName) {
+		var ret string
+		return ret
+	}
+	return *o.CountryName
+}
+
+// GetCountryNameOk returns a tuple with the CountryName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TableDispatchOfficeItem) GetCountryNameOk() (*string, bool) {
+	if o == nil || IsNil(o.CountryName) {
+		return nil, false
+	}
+	return o.CountryName, true
+}
+
+// HasCountryName returns a boolean if a field has been set.
+func (o *TableDispatchOfficeItem) HasCountryName() bool {
+	if o != nil && !IsNil(o.CountryName) {
+		return true
+	}
+
+	return false
+}
+
+// SetCountryName gets a reference to the given string and assigns it to the CountryName field.
+func (o *TableDispatchOfficeItem) SetCountryName(v string) {
+	o.CountryName = &v
 }
 
 // GetMetrics returns the Metrics field value if set, zero value otherwise.
@@ -152,6 +186,9 @@ func (o TableDispatchOfficeItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.RegionName) {
 		toSerialize["regionName"] = o.RegionName
+	}
+	if !IsNil(o.CountryName) {
+		toSerialize["countryName"] = o.CountryName
 	}
 	if !IsNil(o.Metrics) {
 		toSerialize["metrics"] = o.Metrics

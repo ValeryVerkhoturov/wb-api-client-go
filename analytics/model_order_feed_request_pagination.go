@@ -21,10 +21,10 @@ var _ MappedNullable = &OrderFeedRequestPagination{}
 type OrderFeedRequestPagination struct {
 	// Метка снимка данных, в рамках которого выполняется пагинация. Данные отчёта обновляются асинхронно. Чтобы не пропускать и не дублировать заказы, запросы одной выборки должны быть с одним и тем же `snapshotTime`. В первом запросе выборки (`\"offset\":0`) параметр не указывается, в каждом последующем запросе (`offset`>`0`) указывайте значение поля `snapshotTime` из ответа на **первый** запрос. При изменении значений периода и фильтров начинайте выборку заново с `\"offset\":0` и без `snapshotTime`
 	SnapshotTime *string `json:"snapshotTime,omitempty"`
-	// Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
-	Offset *int32 `json:"offset,omitempty"`
-	// Количество заказов в ответе
-	Limit *int32 `json:"limit,omitempty"`
+	// Сколько элементов пропустить. Например, для значения `10` ответ начнется с 11 элемента
+	Offset *int64 `json:"offset,omitempty"`
+	// Количество элементов на одной странице (пагинация)
+	Limit *int64 `json:"limit,omitempty"`
 }
 
 // NewOrderFeedRequestPagination instantiates a new OrderFeedRequestPagination object
@@ -33,9 +33,9 @@ type OrderFeedRequestPagination struct {
 // will change when the set of required properties is changed
 func NewOrderFeedRequestPagination() *OrderFeedRequestPagination {
 	this := OrderFeedRequestPagination{}
-	var offset int32 = 0
+	var offset int64 = 0
 	this.Offset = &offset
-	var limit int32 = 50
+	var limit int64 = 50
 	this.Limit = &limit
 	return &this
 }
@@ -45,9 +45,9 @@ func NewOrderFeedRequestPagination() *OrderFeedRequestPagination {
 // but it doesn't guarantee that properties required by API are set
 func NewOrderFeedRequestPaginationWithDefaults() *OrderFeedRequestPagination {
 	this := OrderFeedRequestPagination{}
-	var offset int32 = 0
+	var offset int64 = 0
 	this.Offset = &offset
-	var limit int32 = 50
+	var limit int64 = 50
 	this.Limit = &limit
 	return &this
 }
@@ -85,9 +85,9 @@ func (o *OrderFeedRequestPagination) SetSnapshotTime(v string) {
 }
 
 // GetOffset returns the Offset field value if set, zero value otherwise.
-func (o *OrderFeedRequestPagination) GetOffset() int32 {
+func (o *OrderFeedRequestPagination) GetOffset() int64 {
 	if o == nil || IsNil(o.Offset) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Offset
@@ -95,7 +95,7 @@ func (o *OrderFeedRequestPagination) GetOffset() int32 {
 
 // GetOffsetOk returns a tuple with the Offset field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OrderFeedRequestPagination) GetOffsetOk() (*int32, bool) {
+func (o *OrderFeedRequestPagination) GetOffsetOk() (*int64, bool) {
 	if o == nil || IsNil(o.Offset) {
 		return nil, false
 	}
@@ -111,15 +111,15 @@ func (o *OrderFeedRequestPagination) HasOffset() bool {
 	return false
 }
 
-// SetOffset gets a reference to the given int32 and assigns it to the Offset field.
-func (o *OrderFeedRequestPagination) SetOffset(v int32) {
+// SetOffset gets a reference to the given int64 and assigns it to the Offset field.
+func (o *OrderFeedRequestPagination) SetOffset(v int64) {
 	o.Offset = &v
 }
 
 // GetLimit returns the Limit field value if set, zero value otherwise.
-func (o *OrderFeedRequestPagination) GetLimit() int32 {
+func (o *OrderFeedRequestPagination) GetLimit() int64 {
 	if o == nil || IsNil(o.Limit) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Limit
@@ -127,7 +127,7 @@ func (o *OrderFeedRequestPagination) GetLimit() int32 {
 
 // GetLimitOk returns a tuple with the Limit field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OrderFeedRequestPagination) GetLimitOk() (*int32, bool) {
+func (o *OrderFeedRequestPagination) GetLimitOk() (*int64, bool) {
 	if o == nil || IsNil(o.Limit) {
 		return nil, false
 	}
@@ -143,8 +143,8 @@ func (o *OrderFeedRequestPagination) HasLimit() bool {
 	return false
 }
 
-// SetLimit gets a reference to the given int32 and assigns it to the Limit field.
-func (o *OrderFeedRequestPagination) SetLimit(v int32) {
+// SetLimit gets a reference to the given int64 and assigns it to the Limit field.
+func (o *OrderFeedRequestPagination) SetLimit(v int64) {
 	o.Limit = &v
 }
 

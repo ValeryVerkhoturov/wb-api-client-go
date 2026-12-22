@@ -21,7 +21,7 @@ var _ MappedNullable = &UpdateBlocked{}
 type UpdateBlocked struct {
 	// Код ошибки
 	Code *string `json:"code,omitempty"`
-	// Детали ошибки
+	// Описание ошибки
 	Message *string `json:"message,omitempty"`
 }
 

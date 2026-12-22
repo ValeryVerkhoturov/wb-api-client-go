@@ -19,7 +19,8 @@ var _ MappedNullable = &RespondSuccessResponse{}
 
 // RespondSuccessResponse struct for RespondSuccessResponse
 type RespondSuccessResponse struct {
-	Data map[string]interface{} `json:"data,omitempty"`
+	// Данные ответа
+	Data interface{} `json:"data,omitempty"`
 }
 
 // NewRespondSuccessResponse instantiates a new RespondSuccessResponse object
@@ -39,10 +40,10 @@ func NewRespondSuccessResponseWithDefaults() *RespondSuccessResponse {
 	return &this
 }
 
-// GetData returns the Data field value if set, zero value otherwise.
-func (o *RespondSuccessResponse) GetData() map[string]interface{} {
-	if o == nil || IsNil(o.Data) {
-		var ret map[string]interface{}
+// GetData returns the Data field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RespondSuccessResponse) GetData() interface{} {
+	if o == nil {
+		var ret interface{}
 		return ret
 	}
 	return o.Data
@@ -50,11 +51,12 @@ func (o *RespondSuccessResponse) GetData() map[string]interface{} {
 
 // GetDataOk returns a tuple with the Data field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RespondSuccessResponse) GetDataOk() (map[string]interface{}, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RespondSuccessResponse) GetDataOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Data) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Data, true
+	return &o.Data, true
 }
 
 // HasData returns a boolean if a field has been set.
@@ -66,8 +68,8 @@ func (o *RespondSuccessResponse) HasData() bool {
 	return false
 }
 
-// SetData gets a reference to the given map[string]interface{} and assigns it to the Data field.
-func (o *RespondSuccessResponse) SetData(v map[string]interface{}) {
+// SetData gets a reference to the given interface{} and assigns it to the Data field.
+func (o *RespondSuccessResponse) SetData(v interface{}) {
 	o.Data = v
 }
 
@@ -81,7 +83,7 @@ func (o RespondSuccessResponse) MarshalJSON() ([]byte, error) {
 
 func (o RespondSuccessResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Data) {
+	if o.Data != nil {
 		toSerialize["data"] = o.Data
 	}
 	return toSerialize, nil

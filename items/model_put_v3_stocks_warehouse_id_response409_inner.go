@@ -23,7 +23,7 @@ type PutV3StocksWarehouseIdResponse409Inner struct {
 	Data []PutV3StocksWarehouseIdResponse409InnerDataInner `json:"data,omitempty"`
 	// Код ошибки
 	Code *string `json:"code,omitempty"`
-	// Детали ошибки
+	// Описание ошибки
 	Message *string `json:"message,omitempty"`
 }
 

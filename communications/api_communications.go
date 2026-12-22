@@ -869,7 +869,7 @@ func (a *CommunicationsAPIService) DeleteV1PinsExecute(r ApiDeleteV1PinsRequest)
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1090,7 +1090,7 @@ func (a *CommunicationsAPIService) GetV1ClaimsExecute(r ApiGetV1ClaimsRequest) (
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1258,7 +1258,7 @@ func (a *CommunicationsAPIService) GetV1FeedbackExecute(r ApiGetV1FeedbackReques
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2518,7 +2518,7 @@ func (a *CommunicationsAPIService) GetV1PinsExecute(r ApiGetV1PinsRequest) (*Get
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2752,7 +2752,7 @@ func (a *CommunicationsAPIService) GetV1PinsCountExecute(r ApiGetV1PinsCountRequ
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2905,7 +2905,7 @@ func (a *CommunicationsAPIService) GetV1PinsLimitsExecute(r ApiGetV1PinsLimitsRe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3841,7 +3841,7 @@ func (a *CommunicationsAPIService) GetV1SellerChatsExecute(r ApiGetV1SellerChats
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4009,7 +4009,7 @@ func (a *CommunicationsAPIService) GetV1SellerDownloadIdExecute(r ApiGetV1Seller
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4197,7 +4197,7 @@ func (a *CommunicationsAPIService) GetV1SellerEventsExecute(r ApiGetV1SellerEven
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4370,7 +4370,7 @@ func (a *CommunicationsAPIService) PatchV1ClaimExecute(r ApiPatchV1ClaimRequest)
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4527,7 +4527,7 @@ func (a *CommunicationsAPIService) PatchV1FeedbacksAnswerExecute(r ApiPatchV1Fee
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4898,7 +4898,7 @@ func (a *CommunicationsAPIService) PostV1FeedbacksAnswerExecute(r ApiPostV1Feedb
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -5070,7 +5070,7 @@ func (a *CommunicationsAPIService) PostV1FeedbacksOrderReturnExecute(r ApiPostV1
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -5475,7 +5475,7 @@ func (a *CommunicationsAPIService) PostV1SellerMessageExecute(r ApiPostV1SellerM
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v PostV1FeedbacksAnswer403Response
+			var v GetV1NewFeedbacksQuestions401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

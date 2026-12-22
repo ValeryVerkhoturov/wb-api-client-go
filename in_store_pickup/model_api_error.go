@@ -19,9 +19,11 @@ var _ MappedNullable = &ApiError{}
 
 // ApiError struct for ApiError
 type ApiError struct {
-	Code    *string                `json:"code,omitempty"`
-	Data    map[string]interface{} `json:"data,omitempty"`
-	Message *string                `json:"message,omitempty"`
+	Code *string `json:"code,omitempty"`
+	// Данные ответа
+	Data interface{} `json:"data,omitempty"`
+	// Описание ошибки
+	Message *string `json:"message,omitempty"`
 }
 
 // NewApiError instantiates a new ApiError object
@@ -73,10 +75,10 @@ func (o *ApiError) SetCode(v string) {
 	o.Code = &v
 }
 
-// GetData returns the Data field value if set, zero value otherwise.
-func (o *ApiError) GetData() map[string]interface{} {
-	if o == nil || IsNil(o.Data) {
-		var ret map[string]interface{}
+// GetData returns the Data field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApiError) GetData() interface{} {
+	if o == nil {
+		var ret interface{}
 		return ret
 	}
 	return o.Data
@@ -84,11 +86,12 @@ func (o *ApiError) GetData() map[string]interface{} {
 
 // GetDataOk returns a tuple with the Data field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApiError) GetDataOk() (map[string]interface{}, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApiError) GetDataOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Data) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Data, true
+	return &o.Data, true
 }
 
 // HasData returns a boolean if a field has been set.
@@ -100,8 +103,8 @@ func (o *ApiError) HasData() bool {
 	return false
 }
 
-// SetData gets a reference to the given map[string]interface{} and assigns it to the Data field.
-func (o *ApiError) SetData(v map[string]interface{}) {
+// SetData gets a reference to the given interface{} and assigns it to the Data field.
+func (o *ApiError) SetData(v interface{}) {
 	o.Data = v
 }
 
@@ -150,7 +153,7 @@ func (o ApiError) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Code) {
 		toSerialize["code"] = o.Code
 	}
-	if !IsNil(o.Data) {
+	if o.Data != nil {
 		toSerialize["data"] = o.Data
 	}
 	if !IsNil(o.Message) {

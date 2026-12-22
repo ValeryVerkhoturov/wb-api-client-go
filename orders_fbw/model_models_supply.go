@@ -33,10 +33,9 @@ type ModelsSupply struct {
 	FactDate NullableString `json:"factDate,omitempty"`
 	// Дата изменения поставки
 	UpdatedDate NullableString `json:"updatedDate,omitempty"`
-	// ID статуса поставки:   - `1` — Не запланировано   - `2` — Запланировано   - `3` — Отгрузка разрешена   - `4` — Идёт приёмка   - `5` — Принято   - `6` — Отгружено на воротах
-	StatusID *int64 `json:"statusID,omitempty"`
+	StatusID    *int64         `json:"statusID,omitempty"`
 	// ID типа поставки:   - `0` — Без коробов (виртуальная поставка)   - `1` и `2` — Короба   - `5` — Монопаллеты   - `6` — Суперсейф
-	BoxTypeID interface{} `json:"boxTypeID,omitempty"`
+	BoxTypeID *int64 `json:"boxTypeID,omitempty"`
 	// Тип поставки — **Поштучная палета**:   - `true` — да   - `false` — нет    Поле возвращается только при `\"boxTypeID\": 2`
 	IsBoxOnPallet *bool `json:"isBoxOnPallet,omitempty"`
 }
@@ -358,23 +357,22 @@ func (o *ModelsSupply) SetStatusID(v int64) {
 	o.StatusID = &v
 }
 
-// GetBoxTypeID returns the BoxTypeID field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ModelsSupply) GetBoxTypeID() interface{} {
-	if o == nil {
-		var ret interface{}
+// GetBoxTypeID returns the BoxTypeID field value if set, zero value otherwise.
+func (o *ModelsSupply) GetBoxTypeID() int64 {
+	if o == nil || IsNil(o.BoxTypeID) {
+		var ret int64
 		return ret
 	}
-	return o.BoxTypeID
+	return *o.BoxTypeID
 }
 
 // GetBoxTypeIDOk returns a tuple with the BoxTypeID field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ModelsSupply) GetBoxTypeIDOk() (*interface{}, bool) {
+func (o *ModelsSupply) GetBoxTypeIDOk() (*int64, bool) {
 	if o == nil || IsNil(o.BoxTypeID) {
 		return nil, false
 	}
-	return &o.BoxTypeID, true
+	return o.BoxTypeID, true
 }
 
 // HasBoxTypeID returns a boolean if a field has been set.
@@ -386,9 +384,9 @@ func (o *ModelsSupply) HasBoxTypeID() bool {
 	return false
 }
 
-// SetBoxTypeID gets a reference to the given interface{} and assigns it to the BoxTypeID field.
-func (o *ModelsSupply) SetBoxTypeID(v interface{}) {
-	o.BoxTypeID = v
+// SetBoxTypeID gets a reference to the given int64 and assigns it to the BoxTypeID field.
+func (o *ModelsSupply) SetBoxTypeID(v int64) {
+	o.BoxTypeID = &v
 }
 
 // GetIsBoxOnPallet returns the IsBoxOnPallet field value if set, zero value otherwise.
@@ -457,7 +455,7 @@ func (o ModelsSupply) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.StatusID) {
 		toSerialize["statusID"] = o.StatusID
 	}
-	if o.BoxTypeID != nil {
+	if !IsNil(o.BoxTypeID) {
 		toSerialize["boxTypeID"] = o.BoxTypeID
 	}
 	if !IsNil(o.IsBoxOnPallet) {

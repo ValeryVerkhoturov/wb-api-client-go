@@ -1743,7 +1743,7 @@ func (a *PromotionAPIService) GetV0BidsRecommendationsExecute(r ApiGetV0BidsReco
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2072,7 +2072,7 @@ func (a *PromotionAPIService) GetV0DeleteExecute(r ApiGetV0DeleteRequest) (*http
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2224,7 +2224,7 @@ func (a *PromotionAPIService) GetV0PauseExecute(r ApiGetV0PauseRequest) (*http.R
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2585,7 +2585,7 @@ func (a *PromotionAPIService) GetV0StartExecute(r ApiGetV0StartRequest) (*http.R
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2750,7 +2750,7 @@ func (a *PromotionAPIService) GetV0StopExecute(r ApiGetV0StopRequest) (*http.Res
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2917,7 +2917,7 @@ func (a *PromotionAPIService) GetV1AdvertExecute(r ApiGetV1AdvertRequest) (*GetV
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3120,7 +3120,7 @@ func (a *PromotionAPIService) GetV1AdvertsExecute(r ApiGetV1AdvertsRequest) ([]G
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3277,7 +3277,7 @@ func (a *PromotionAPIService) GetV1BalanceExecute(r ApiGetV1BalanceRequest) (*Ge
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3494,7 +3494,7 @@ func (a *PromotionAPIService) GetV1CalendarPromotionsExecute(r ApiGetV1CalendarP
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3685,7 +3685,7 @@ func (a *PromotionAPIService) GetV1CalendarPromotionsDetailsExecute(r ApiGetV1Ca
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3857,7 +3857,7 @@ func (a *PromotionAPIService) GetV1CalendarPromotionsNomenclaturesExecute(r ApiG
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GetV1CalendarPromotionsNomenclatures400Response
+			var v GetV1CalendarPromotions400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3890,7 +3890,7 @@ func (a *PromotionAPIService) GetV1CalendarPromotionsNomenclaturesExecute(r ApiG
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3901,7 +3901,7 @@ func (a *PromotionAPIService) GetV1CalendarPromotionsNomenclaturesExecute(r ApiG
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 422 {
-			var v GetV1CalendarPromotionsNomenclatures422Response
+			var v GetV1CalendarPromotions400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4187,7 +4187,7 @@ func (a *PromotionAPIService) GetV1CountExecute(r ApiGetV1CountRequest) (*GetV1C
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4360,7 +4360,7 @@ func (a *PromotionAPIService) GetV1PaymentsExecute(r ApiGetV1PaymentsRequest) ([
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4502,7 +4502,7 @@ func (a *PromotionAPIService) GetV1PromotionCountExecute(r ApiGetV1PromotionCoun
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4657,7 +4657,7 @@ func (a *PromotionAPIService) GetV1SupplierSubjectsExecute(r ApiGetV1SupplierSub
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4832,7 +4832,7 @@ func (a *PromotionAPIService) GetV1UpdExecute(r ApiGetV1UpdRequest) ([]GetV1UpdR
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -5019,7 +5019,7 @@ func (a *PromotionAPIService) GetV2AdvertsExecute(r ApiGetV2AdvertsRequest) (*Ge
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -5233,7 +5233,7 @@ func (a *PromotionAPIService) GetV3AdvertsExecute(r ApiGetV3AdvertsRequest) (*V3
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -5423,7 +5423,7 @@ func (a *PromotionAPIService) GetV3FullstatsExecute(r ApiGetV3FullstatsRequest) 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -5619,7 +5619,7 @@ func (a *PromotionAPIService) GetV4FullstatsExecute(r ApiGetV4FullstatsRequest) 
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -5787,7 +5787,7 @@ func (a *PromotionAPIService) PatchV0AuctionNmsExecute(r ApiPatchV0AuctionNmsReq
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -5959,7 +5959,7 @@ func (a *PromotionAPIService) PatchV1BidsExecute(r ApiPatchV1BidsRequest) (*Patc
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -6610,7 +6610,7 @@ func (a *PromotionAPIService) PostV0NormqueryListExecute(r ApiPostV0NormqueryLis
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -7087,7 +7087,7 @@ func (a *PromotionAPIService) PostV0RenameExecute(r ApiPostV0RenameRequest) (*ht
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -7253,7 +7253,7 @@ func (a *PromotionAPIService) PostV1BidsMinExecute(r ApiPostV1BidsMinRequest) (*
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -7429,7 +7429,7 @@ func (a *PromotionAPIService) PostV1BudgetDepositExecute(r ApiPostV1BudgetDeposi
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -7574,7 +7574,7 @@ func (a *PromotionAPIService) PostV1CalendarPromotionsUploadExecute(r ApiPostV1C
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v GetV1CalendarPromotionsNomenclatures400Response
+			var v GetV1CalendarPromotions400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -7607,7 +7607,7 @@ func (a *PromotionAPIService) PostV1CalendarPromotionsUploadExecute(r ApiPostV1C
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -7618,7 +7618,7 @@ func (a *PromotionAPIService) PostV1CalendarPromotionsUploadExecute(r ApiPostV1C
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 422 {
-			var v PostV1CalendarPromotionsUpload422Response
+			var v GetV1CalendarPromotions400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -8559,7 +8559,7 @@ func (a *PromotionAPIService) PostV1NormqueryStatsExecute(r ApiPostV1NormquerySt
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -8734,7 +8734,7 @@ func (a *PromotionAPIService) PostV1StatsExecute(r ApiPostV1StatsRequest) ([]Pos
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -8902,7 +8902,7 @@ func (a *PromotionAPIService) PostV2BudgetExecute(r ApiPostV2BudgetRequest) (*V2
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -9064,7 +9064,7 @@ func (a *PromotionAPIService) PostV2SeacatSaveAdExecute(r ApiPostV2SeacatSaveAdR
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -9226,7 +9226,7 @@ func (a *PromotionAPIService) PostV2SupplierNmsExecute(r ApiPostV2SupplierNmsReq
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -9389,7 +9389,7 @@ func (a *PromotionAPIService) PutV0AuctionPlacementsExecute(r ApiPutV0AuctionPla
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
-			var v GetV1PromotionCount403Response
+			var v GetV1PromotionCount401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
