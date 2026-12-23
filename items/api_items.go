@@ -262,6 +262,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+		---
+
 		Исключение — методы:
 
 		* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -409,6 +412,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+		---
+
 		Исключение — методы:
 
 		* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -627,6 +633,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+		---
+
 		Исключение — методы:
 
 		* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -662,6 +671,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+		---
+
 		Исключение — методы:
 
 		* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -696,6 +708,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+		---
+
 		Исключение — методы:
 
 		* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -1015,6 +1030,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+		---
+
 		Исключение — методы:
 
 		* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -1110,7 +1128,7 @@ type ItemsAPI interface {
 
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
-		| 1 мин | 8 запросов | 7500 мс | 5 запросов |
+		| 1 мин | 10 запросов | 6 сек | 5 запросов |
 
 		---
 
@@ -1146,6 +1164,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+		---
+
 		Исключение — методы:
 
 		* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -1242,6 +1263,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 10 запросов | 6 сек | 5 запросов |
+
+		---
+
 		Исключение — методы:
 
 		* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -1297,6 +1321,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 10 запросов | 6 сек | 5 запросов |
+
+		---
+
 		Исключение — методы:
 
 		* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -1411,7 +1438,7 @@ type ItemsAPI interface {
 		[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
-		| 1 мин | 80 запросов | 750 мс | 5 запросов |
+		| 1 мин | 100 запросов | 600 мс | 5 запросов |
 
 		---
 
@@ -1462,6 +1489,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+		---
+
 		Исключение — методы:
 
 		* [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -1766,6 +1796,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 300 запросов | 200 мс | 20 запросов |
+
+		---
+
 		Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 		---
@@ -1854,6 +1887,9 @@ type ItemsAPI interface {
 		| Период | Лимит | Интервал | Всплеск |
 		| --- | --- | --- | --- |
 		| 1 мин | 300 запросов | 200 мс | 20 запросов |
+
+		---
+
 		Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 		---
@@ -3319,6 +3355,9 @@ GetV2DirectoryCountries Страна производства
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+---
+
 Исключение — методы:
 
 * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -4212,6 +4251,9 @@ GetV2DirectoryTnved Код ТН ВЭД предмета
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+---
+
 Исключение — методы:
 
 * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -5548,6 +5590,9 @@ GetV2ObjectAll Список предметов
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+---
+
 Исключение — методы:
 
 * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -5730,6 +5775,9 @@ GetV2ObjectCharcsSubjectId Характеристики предмета
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+---
+
 Исключение — методы:
 
 * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -5905,6 +5953,9 @@ GetV2ObjectParentAll Родительские категории товаров
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+---
+
 Исключение — методы:
 
 * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -7804,6 +7855,9 @@ PostV2Barcodes Генерация баркодов
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+---
+
 Исключение — методы:
 
 * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -8199,7 +8253,7 @@ PostV2CardsErrorList Список несозданных карточек тов
 
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
-| 1 мин | 8 запросов | 7500 мс | 5 запросов |
+| 1 мин | 10 запросов | 6 сек | 5 запросов |
 
 ---
 
@@ -8378,6 +8432,9 @@ PostV2CardsMoveNm Объединение и разъединение карто�
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+---
+
 Исключение — методы:
 
 * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -8784,6 +8841,9 @@ PostV2CardsUpdate Редактирование карточек товаров
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 10 запросов | 6 сек | 5 запросов |
+
+---
+
 Исключение — методы:
 
 * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -8999,6 +9059,9 @@ PostV2CardsUpload Создание карточек товаров
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 10 запросов | 6 сек | 5 запросов |
+
+---
+
 Исключение — методы:
 
 * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -9440,7 +9503,7 @@ PostV2GetCardsList Список карточек товаров
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
-| 1 мин | 80 запросов | 750 мс | 5 запросов |
+| 1 мин | 100 запросов | 600 мс | 5 запросов |
 
 ---
 
@@ -9654,6 +9717,9 @@ PostV2GetCardsTrash Список карточек товаров в корзин
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 100 запросов | 600 мс | 5 запросов |
+
+---
+
 Исключение — методы:
 
 * [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
@@ -11433,7 +11499,10 @@ PostV3StocksWarehouseId Получить остатки товаров
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 300 запросов | 200 мс | 20 запросов |
-Один запрос с кодами ответов `4XX` учитывается как 10 запросов
+
+---
+
+# Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 ---
 
@@ -12002,7 +12071,10 @@ PutV3StocksWarehouseId Обновить остатки товаров
 | Период | Лимит | Интервал | Всплеск |
 | --- | --- | --- | --- |
 | 1 мин | 300 запросов | 200 мс | 20 запросов |
-Один запрос с кодами ответов `4XX` учитывается как 10 запросов
+
+---
+
+# Один запрос с кодами ответов `4XX` учитывается как 10 запросов
 
 ---
 
