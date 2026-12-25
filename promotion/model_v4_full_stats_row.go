@@ -37,7 +37,7 @@ type V4FullStatsRow struct {
 	Ctr *float64 `json:"ctr,omitempty"`
 	// Стоимость клика в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
 	Cpc *float64 `json:"cpc,omitempty"`
-	// Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`
+	// Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `\"conversionType\":\"direct\"`. Может отличаться от фактических списаний в методе получения [истории затрат](./promotion#tag/finances/operation/getV1Upd)
 	Sum *float64 `json:"sum,omitempty"`
 	// Сколько раз товар добавили в корзину
 	Atbs *int64 `json:"atbs,omitempty"`

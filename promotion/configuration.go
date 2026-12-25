@@ -16,7 +16,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/ValeryVerkhoturov/wb-api-client-go/v11/internal/secrecy"
+	"github.com/ValeryVerkhoturov/wb-api-client-go/v12/internal/secrecy"
 )
 
 // contextKeys are used to identify the type of value in the context.

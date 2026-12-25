@@ -29,7 +29,7 @@ type PostV1MediaCampaignsStatsResponse200DataInner struct {
 	Ctr *float64 `json:"ctr,omitempty"`
 	// Количество уникальных пользователей, увидевших рекламу
 	Reach *int64 `json:"reach,omitempty"`
-	// Затраты, ₽
+	// Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽
 	Sum *string `json:"sum,omitempty"`
 	// Валюта
 	Currency *string `json:"currency,omitempty"`
